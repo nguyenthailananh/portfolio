@@ -1,5 +1,5 @@
 /* Flat sunflowers, drawn here as SVG. No dependencies, no image files.
- * <div class="flowers" data-flowers="career|hero|pair|left|right|both|card"> gets its plants from the function of the same name.
+ * <div class="flowers" data-flowers="career|pair|left|right|both|card"> gets its plants from the function of the same name.
  * Heads turn a little towards the pointer. With reduced motion they are simply there, in full bloom. */
 (function () {
   var NS = 'http://www.w3.org/2000/svg', GOLDEN = Math.PI * (3 - Math.sqrt(5));
@@ -63,7 +63,6 @@
       var b = box.getBoundingClientRect(), rows = [].slice.call(box.parentNode.querySelectorAll('.xrow')).slice(1);
       return [{ seed: 4, r: r, yaw: -0.3, path: d, leaves: rows.map(function (q, i) { var e = q.getBoundingClientRect(); return { y: Math.max(e.top - b.top + e.height / 2, top + r * 0.9), side: i % 2 ? 1 : -1, size: narrow ? 34 : 88, angle: -20 }; }) }];
     },
-    hero: function (w, h) { var u = Math.min(w / 190, h / 300); return row(w, h, [[0.18, 0.4, 32 * u, -4, 0, 0.35], [0.82, 0.5, 38 * u, 6, 0, -0.3], [0.5, 0.8, 54 * u, 4, 0, 0.1]]); },
     pair: function (w, h) { return row(w, h, [[0.76, 0.47, 50, 10, 0, -0.35], [0.36, 0.72, 78, -10, 0, -0.45]]); },
     // loose groups with open ground between them. x is px from the left edge, or from the right when negative
     left: function (w, h) { return group(w, h, [[64, 0.5, 46, -8, 0, 0.3], [160, 0.7, 74, 8, 0, 0.15], [252, 0.36, 36, 4, 0, -0.2], [318, 0.52, 28, 14, 1, 0.3]]); },
@@ -76,23 +75,9 @@
   if (!beds.length) return;
   var mx = 0, my = 0, raf = 0, last = 0;
   function build(b) {
-    if (b.kind === 'hero' && !placeHero(b.box)) return;
     b.box.style.clipPath = 'inset(-200px -200px 0)'; var w = b.box.clientWidth, h = b.box.clientHeight; if (!w || !h || (w === b.w && h === b.h)) return; b.w = w; b.h = h;
     b.box.textContent = ''; var svg = el('svg', { viewBox: '0 0 ' + w + ' ' + h, width: w, height: h, 'aria-hidden': 'true' }, b.box);
     b.plants = KINDS[b.kind](w, h, b.box).map(function (o) { return new Plant(svg, o); }); wake();
-  }
-  // beside the portrait: at its left on the wide layout, on the free paper at its right on smaller screens
-  function placeHero(box) {
-    var pic = document.querySelector('.ea-portrait'); if (!pic || !pic.offsetWidth) return false;
-    var p = pic.getBoundingClientRect(), o = box.parentNode.getBoundingClientRect(), wide = innerWidth >= 1024, w = wide ? clamp(p.width * 0.34, 130, 210) : Math.min(o.right - p.right - (innerWidth < 700 ? 24 : 40), 230);
-    if (w < 60) return false;
-    var hgt = Math.min(p.height * 0.62, w * 1.58), left = o.right - o.left - w - (innerWidth < 700 ? 20 : 36);
-    if (wide) { // the tall one stands clear of the introduction, the small one below it
-      var t = document.querySelector('.ea-intro-description').getBoundingClientRect(); w = hgt / 1.58;
-      left = Math.max(p.left - o.left - w * 0.3, t.right - o.left + 16 - w * 0.5 + 54 * w / 190);
-    }
-    box.style.left = Math.round(left) + 'px'; box.style.top = Math.round(p.bottom - o.top - hgt) + 'px'; box.style.width = Math.round(w) + 'px'; box.style.height = Math.round(hgt) + 'px';
-    return true;
   }
   function frame(now) {
     raf = 0; var dt = clamp((now - last) / 1000, 0.001, 0.05), k = 1 - Math.exp(-dt * 6), busy = false; last = now;
@@ -102,7 +87,7 @@
       b.x += (gx - b.x) * k; b.y += (gy - b.y) * k; if (Math.abs(gx - b.x) + Math.abs(gy - b.y) > 0.003) busy = true;
       if (b.kind === 'career') {
         var goal = still ? 1 : clamp((innerHeight * 0.92 - r.top) / (innerHeight * 0.72), 0, 1); b.g = still ? 1 : b.g + (goal - b.g) * k; if (Math.abs(goal - b.g) > 0.001) busy = true; else b.g = goal;
-      } else if (b.t < 3) { if (!document.querySelector('.ea-splash')) b.t += dt; busy = true; }
+      } else if (b.t < 3) { b.t += dt; busy = true; }
       b.plants.forEach(function (p) { p.draw(b.kind === 'career' ? b.g : clamp((b.t - p.o.late) / 1.5, 0, 1), p.o.yaw + b.x, 0.12 + b.y); });
     });
     if (busy) raf = requestAnimationFrame(frame);
@@ -111,9 +96,6 @@
   var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { beds.forEach(function (b) { if (b.box === e.target) b.on = e.isIntersecting; }); }); wake(); }, { rootMargin: '0px 0px -8% 0px' });
   var sized = new ResizeObserver(function () { requestAnimationFrame(function () { beds.forEach(build); }); });
   beds.forEach(function (b) { build(b); seen.observe(b.box); sized.observe(b.kind === 'career' ? b.box.parentNode : b.box); });
-  // the hero is mounted by its own script and the portrait arrives a little later
-  var tries = 0, hero = beds.filter(function (b) { return b.kind === 'hero'; })[0];
-  if (hero) (function look() { build(hero); if (++tries < 40 && !(hero.w && tries > 12)) setTimeout(look, 250); })();
   addEventListener('resize', function () { beds.forEach(build); wake(); });
   if (!still) { addEventListener('scroll', wake, { passive: true }); addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; mx = e.clientX; my = e.clientY; wake(); }, { passive: true }); }
 })();
