@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='translate(32 32)'%3E%3Cg fill='%23F9BC15'%3E%3Cellipse rx='9' ry='15' cy='-14'/%3E%3Cellipse rx='9' ry='15' cy='-14' transform='rotate(72)'/%3E%3Cellipse rx='9' ry='15' cy='-14' transform='rotate(144)'/%3E%3Cellipse rx='9' ry='15' cy='-14' transform='rotate(216)'/%3E%3Cellipse rx='9' ry='15' cy='-14' transform='rotate(288)'/%3E%3C/g%3E%3Cg fill='%23C98A00' opacity='.35'%3E%3Cellipse rx='3' ry='9' cy='-14'/%3E%3Cellipse rx='3' ry='9' cy='-14' transform='rotate(72)'/%3E%3Cellipse rx='3' ry='9' cy='-14' transform='rotate(144)'/%3E%3Cellipse rx='3' ry='9' cy='-14' transform='rotate(216)'/%3E%3Cellipse rx='3' ry='9' cy='-14' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='9' fill='%233B2314' stroke='%236B431F' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bộ 17 skill và rule cho công việc BA, dùng với Claude Code, tải về được. Kèm một dự án demo làm bằng chính bộ skill này.">
+<title>Những skill AI mình hay dùng cho công việc BA | Annie Nguyen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<style>
+/* Shared with index.html: same ramp, accent, type and spacing */
+:root{
+  --bg:#FCFBF7; --surface:#FFFFFF; --raised:#F5F1E4;
+  --ink:#2B1D12; --text:#574A3E; --muted:#6F6256; --line:rgba(43,29,18,.12);
+  --band:#E2EFCE; --accent:#3A7519; --on-accent:#FFFFFF; --fill:#F9BC15; --on-fill:#2B1D12; --tint:#FFF1C2; --tint-line:#EBC145;
+  --deep:#1F3D12; --deep-field:#152C0B; --on-deep:#FBF4E4; --on-deep-muted:#C9D6BB; --deep-line:rgba(251,244,228,.18);
+  --bad:#DC2626;
+  --font:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  --r-panel:16px; --r-card:12px; --r-ctl:8px; --r-tag:6px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15120E; --surface:#1D1914; --raised:#29231C;
+  --ink:#F3EDE2; --text:#BBB0A2; --muted:#9A8E80; --line:rgba(243,237,226,.12);
+  --band:#1C2614; --accent:#9CCB5C; --on-accent:#1A2408; --fill:#FBC530; --tint:#35290E; --tint-line:#8A6B1C;
+  --deep:#22401A; --deep-field:#152C0B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15120E; --surface:#1D1914; --raised:#29231C;
+  --ink:#F3EDE2; --text:#BBB0A2; --muted:#9A8E80; --line:rgba(243,237,226,.12);
+  --band:#1C2614; --accent:#9CCB5C; --on-accent:#1A2408; --fill:#FBC530; --tint:#35290E; --tint-line:#8A6B1C;
+  --deep:#22401A; --deep-field:#152C0B; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;color:var(--ink);font-weight:500;line-height:1.25;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+img{max-width:100%}
+a{color:var(--accent)}
+b,strong{font-weight:500;color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-tag)}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:24px}
+svg.lucide{width:18px;height:18px;flex:none;stroke-width:1.5}
+
+/* the leaf marks what is current, and nothing else */
+.leaf{width:18px;height:18px;color:var(--accent)}
+
+/* nav */
+body > nav{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line)}
+body > nav .wrap{position:relative;display:flex;align-items:center;gap:32px;height:64px}
+.logo{font-size:18px;font-weight:600;color:var(--ink);text-decoration:none}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{padding-block:8px;color:var(--text);text-decoration:none;font-size:14px;transition:color .15s var(--ease)}
+.links a:hover,.links a[aria-current]{color:var(--ink)}
+.hire{display:inline-flex;align-items:center;height:36px;padding-inline:16px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--surface);color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;transition:background-color .15s var(--ease)}
+.hire:hover{background:var(--raised)}
+.menu-btn{display:none;width:44px;height:44px;margin-right:-12px;padding:0;border:0;background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.menu-btn span{display:block;width:18px;height:2px;border-radius:1px;background:var(--ink);transition:transform .18s var(--ease),opacity .18s var(--ease)}
+nav.open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+nav.open .menu-btn span:nth-child(2){opacity:0}
+nav.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:24px}
+@media (max-width:860px){
+  .menu-btn{display:flex}
+  .hire{margin-left:auto}
+  body > nav .wrap{gap:12px}
+  .links{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;margin:0;padding:8px 24px 16px;border-block:1px solid var(--line);background:var(--bg)}
+  nav.open .links{display:flex}
+  .links a{padding-block:12px;font-size:16px}
+}
+
+/* article: one reading column, contents beside it on wide screens. Vietnamese needs open line heights. */
+.back{display:inline-block;padding-block:8px;font-size:14px;color:var(--text);text-decoration:none}
+.back:hover{color:var(--ink)}
+.post-hero{padding-block:48px 48px}
+.solo .wrap{max-width:768px}
+.post-meta-top{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:24px;font-size:14px;color:var(--muted)}
+.itag{color:var(--accent)}
+.post h1{max-width:52rem;margin-top:12px;font-size:clamp(32px,4vw,48px);line-height:1.25;letter-spacing:-.015em}
+.post h1 span{display:block}
+.lede{max-width:45rem;margin-top:20px;font-size:19px;line-height:32px}
+.srcnote{margin-top:16px;font-size:14px;color:var(--muted)}
+.post-body{position:relative;max-width:720px;padding-bottom:96px;font-size:17px;line-height:30px}
+.post-body > * + *{margin-top:20px}
+.post-body h2{margin-top:64px;font-size:28px;line-height:38px;letter-spacing:-.005em;scroll-margin-top:88px}
+.post-body > h2:first-child,.post-body > .toc + h2{margin-top:0}
+.post-body em{font-style:normal;color:var(--ink)}
+.k{color:var(--ink);font-weight:500}
+.post-body a{text-underline-offset:4px}
+
+/* contents */
+.toc{padding:24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);font-size:15px;line-height:24px}
+.toc ol{margin-top:8px}
+.toc a{display:block;padding-block:6px;color:var(--text);text-decoration:none}
+.toc a:hover{color:var(--accent)}
+.post-body > .toc + h2{margin-top:56px}
+@media (min-width:1160px){
+  .toc{position:absolute;top:0;bottom:96px;left:calc(100% + 80px);width:272px;padding:0;border:0;background:none;font-size:14px;line-height:20px}
+  .toc > div{position:sticky;top:96px;padding-left:24px;border-left:1px solid var(--line)}
+  .post-body > .toc + h2{margin-top:0}
+}
+
+/* one callout; the warning alone carries an outline */
+.remember,.example,.tip,.warn{padding:20px 24px;border:1px solid transparent;border-radius:var(--r-card);background:var(--raised);font-size:16px;line-height:28px}
+.remember{background:var(--tint);color:var(--ink)}
+.remember::before{content:"Nhớ nhanh"}
+.remember::before,.lbl,.tip > b{display:block;margin-bottom:4px;font-size:14px;line-height:20px;font-weight:500;color:var(--accent)}
+.warn{border-color:var(--tint-line);background:var(--surface)}
+.example p + p{margin-top:12px}
+
+.stages,.agsteps,.domains-list{border-top:1px solid var(--line);font-size:16px;line-height:24px;font-variant-numeric:tabular-nums}
+.stages,.agsteps{counter-reset:s}
+.stages li,.agsteps li,.domains-list li{display:grid;gap:0 16px;padding-block:12px;border-bottom:1px solid var(--line)}
+.stages li{grid-template-columns:24px 216px 1fr}
+.agsteps li{grid-template-columns:24px 1fr}
+.stages li::before,.agsteps li::before{counter-increment:s;content:counter(s);color:var(--muted)}
+.domains-list li{grid-template-columns:120px 1fr auto;align-items:center}
+.domains-list span,.domains-list em{color:var(--muted)!important;font-size:15px}
+.domains-list b{display:flex;align-items:center;gap:8px}
+
+.tree{padding:20px 24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);font-size:16px;line-height:32px}
+.tree ul{margin-left:4px;padding-left:24px;border-left:1px solid var(--tint-line)}
+.tree ul > li{position:relative}
+.tree ul > li::before{content:"";position:absolute;left:-24px;top:16px;width:16px;height:1px;background:var(--tint-line)}
+
+/* same notation as the process map on the home page */
+.flow3{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:8px;align-items:stretch;font-size:15px;line-height:24px}
+.st{padding:16px;border:1px solid var(--tint-line);border-radius:var(--r-ctl);background:var(--tint)}
+.st p{margin-top:4px}
+.ar{align-self:center;text-align:center;color:var(--accent)}
+.desk{display:grid;grid-template-columns:1fr 2fr;gap:16px;font-size:15px;line-height:24px}
+.desk > div{padding:20px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface)}
+.desk .big{border-color:var(--tint-line);background:var(--tint)}
+.desk li{position:relative;margin-top:8px;padding-left:16px}
+.desk li::before{content:"";position:absolute;left:0;top:12px;width:6px;height:1px;background:var(--muted)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:24px}
+th,td{padding:12px 16px;text-align:left;vertical-align:top}
+tr + tr > *,tbody tr > *{border-top:1px solid var(--line)}
+th{color:var(--ink);font-weight:500}
+thead th{font-size:14px;background:var(--raised)}
+thead th.hl{color:var(--accent)}
+td.hl{background:var(--tint);color:var(--ink)}
+td.no{color:var(--muted)}
+td.yes{color:var(--accent)}
+
+figure{margin:0}
+.post-body figure{margin-block:32px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-card)}
+.narrow{max-width:528px}
+figcaption{margin-top:12px;font-size:14px;line-height:22px;color:var(--muted)}
+.pull{margin:40px 0!important;padding:0}
+.pull p{font-size:24px;line-height:38px;color:var(--ink);text-wrap:pretty}
+
+.closing{margin-top:64px!important;padding:40px;border-radius:var(--r-panel);background:var(--deep);color:var(--on-deep-muted)}
+.closing-k,.closing-s{font-size:15px;line-height:24px}
+.closing-q{margin-block:12px 16px;font-size:22px;line-height:36px;color:var(--on-deep);text-wrap:pretty}
+.post-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:32px!important}
+.post-body .vbtn{display:inline-flex;align-items:center;height:48px;padding-inline:20px;border-radius:var(--r-ctl);background:var(--fill);color:var(--on-fill);font-size:15px;font-weight:500;text-decoration:none;transition:background-color .15s var(--ease)}
+.post-body .vbtn:hover{background:color-mix(in srgb,var(--fill) 88%,var(--ink))}
+
+.post-en{margin-top:80px!important;padding-top:48px;border-top:1px solid var(--line);font-size:16px;line-height:28px}
+.en-k{font-size:14px;color:var(--accent)}
+.post-en h3{margin-top:8px;font-size:26px;line-height:34px}
+.post-en h4{margin-top:32px;font-size:18px}
+.post-en p + p,.post-en h3 + p{margin-top:16px}
+.post-en h4 + p{margin-top:8px}
+.post-en .en-close{margin-top:32px;color:var(--ink)}
+.en-close span{color:var(--muted)}
+
+@media (max-width:700px){
+  .post-hero{padding-block:32px 40px}
+  .lede{font-size:17px;line-height:29px}
+  .post-body{padding-bottom:64px;font-size:16px;line-height:28px}
+  .post-body h2{margin-top:48px;font-size:24px;line-height:34px}
+  .stages li{grid-template-columns:24px 1fr}
+  .stages li span{grid-column:2}
+  .domains-list li{grid-template-columns:1fr auto}
+  .domains-list span{grid-column:1/-1}
+  .flow3,.desk{grid-template-columns:1fr}
+  .ar{transform:rotate(90deg)}
+  .tbl table{min-width:480px}
+  .tbl table:has(th:nth-child(5)){min-width:720px}
+  .remember,.example,.tip,.warn,.toc{padding:16px 20px}
+  .closing{padding:28px 24px}
+  .pull p,.closing-q{font-size:20px;line-height:33px}
+}
+@media (max-width:700px){.wrap{padding-inline:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.post-hero{margin-bottom:48px;background:var(--band)}.post-hero .post-meta-top,.post-hero .srcnote{color:var(--text)}
+.flowers{--f-petal:#F9BC15;--f-petal2:#E39A00;--f-stem:#3A7519;--f-leaf:#4C8A26;--f-leaf2:#3A7519;position:absolute;pointer-events:none}.flowers svg{display:block;overflow:visible}
+.meadow{position:relative;height:260px;overflow:hidden;overflow:clip}.meadow .flowers{inset:0 max(24px,calc((100% - 1160px)/2 + 24px)) 0}.post-hero{position:relative;overflow:hidden;overflow:clip}.post-hero .flowers{right:max(8px,calc((100% - 1160px)/2 - 40px));bottom:0;width:250px;height:340px}@media (max-width:1240px){.post-hero .flowers{display:none}}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.88em;font-weight:400;color:var(--ink);white-space:nowrap}
+.repos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.repo{display:flex;flex-direction:column;align-items:flex-start;padding:24px;border-radius:var(--r-card);background:var(--band);font-size:15px;line-height:24px}
+.repo b{font-size:14px;color:var(--accent)}.repo h3{margin-top:4px;font-size:18px;overflow-wrap:anywhere}.repo p{margin-block:8px 20px;color:var(--ink)}
+.repo .vbtn{margin-top:auto;height:44px}.repo .vbtn + a{margin-top:12px}.repo:not(.d) .vbtn{margin-bottom:36px}
+.rules{border-top:1px solid var(--line);font-size:16px;line-height:24px}
+.rules li{display:grid;grid-template-columns:200px 1fr;gap:4px 24px;padding-block:12px;border-bottom:1px solid var(--line)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);margin:28px 0 0;border-block:1px solid var(--line)}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding-block:20px}.nums dt{font-size:15px;line-height:20px}.nums dd{margin:0;font-size:44px;line-height:48px;font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
+.screens > div{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:700px){.tbl table{min-width:0}.repos{grid-template-columns:1fr}.repo:not(.d) .vbtn{margin-bottom:0}.rules li{grid-template-columns:1fr}.screens > div{gap:8px}.nums dd{font-size:36px}.nums dt{font-size:14px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="index.html">annie<span>.</span>ba</a>
+  <div class="links" id="nav-links"><a href="index.html#about">About</a><a href="index.html#process">Process</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="index.html#certificates">Certificates</a><a href="index.html#projects">Projects</a><a href="insights.html" aria-current="page">Insights</a></div>
+  <a class="hire" href="index.html#contact">Contact</a><button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+</div></nav>
+<main>
+  <article class="post">
+    <header class="post-hero"><div class="flowers" data-flowers="pair" aria-hidden="true"></div>
+      <div class="wrap">
+        <a class="back" href="insights.html#articles">← Back to Insights</a>
+        <div class="post-meta-top"><span class="itag ai">AI for BA</span><span>Annie Nguyen</span><span aria-hidden="true">·</span><span>3 phút đọc</span></div>
+        <h1>Những skill AI mình hay dùng <span>cho công việc BA</span></h1>
+        <p class="lede">Sau một thời gian tìm tòi, mày mò với Claude Code, mình tạo được một số skill cho công việc BA. Mình gom những skill hay dùng vào một repo, kèm một dự án demo làm từ chính các skill đó. Bạn cứ tham khảo, rồi chỉnh lại cho hợp với công việc của bạn nhé.</p>
+      </div>
+    </header>
+
+    <div class="wrap post-wrap">
+      <div class="post-body">
+        <nav class="toc" aria-label="Mục lục"><div>
+          <b>Trong bài này</b>
+          <ol>
+            <li><a href="#hai-repo">Hai repo</a></li>
+            <li><a href="#lam-duoc-gi">Bộ skill làm được gì?</a></li>
+            <li><a href="#demo">Dự án demo</a></li>
+            <li><a href="#cach-dung">Cách tải về và dùng</a></li>
+            <li><a href="#luu-y">Lưu ý trước khi dùng</a></li>
+          </ol>
+        </div></nav>
+
+        <h2 id="hai-repo">Hai repo</h2>
+        <div class="repos">
+          <div class="repo"><b>Tải về dùng</b><h3>ba-ai-workspace-starter</h3><p>Những skill và rule mình hay dùng cho công việc BA. Bạn tải về rồi chỉnh lại theo cách làm của bạn.</p><a class="vbtn" href="https://github.com/nguyenthailananh/ba-ai-workspace-starter" target="_blank" rel="noopener">Mở repo để tải</a></div>
+          <div class="repo d"><b>Dự án demo</b><h3>Personal-Finance-Assistant</h3><p>Tài liệu BA của một app quản lý chi tiêu, mình dùng chính bộ skill này để làm.</p><a class="vbtn" href="demo/expense-tracking-preview.html" target="_blank" rel="noopener">Xem tài liệu demo</a> <a href="https://github.com/nguyenthailananh/Personal-Finance-Assistant" target="_blank" rel="noopener">Mở repo demo</a></div>
+        </div>
+
+        <h2 id="lam-duoc-gi">Bộ skill làm được gì?</h2>
+        <p>Bộ này có 17 skill, đi theo thứ tự công việc của BA. Bước sau dùng lại kết quả của bước trước.</p>
+        <div class="tbl"><table>
+          <thead><tr><th>Bạn cần</th><th>Gõ lệnh</th></tr></thead>
+          <tbody>
+            <tr><td>Làm rõ ý tưởng một tính năng</td><td><code>/feature-discovery</code></td></tr>
+            <tr><td>Chốt phạm vi sản phẩm</td><td><code>/product-scope</code></td></tr>
+            <tr><td>Lập danh sách chức năng</td><td><code>/feature-list</code></td></tr>
+            <tr><td>Viết SRS</td><td><code>/srs</code></td></tr>
+            <tr><td>Vẽ wireframe</td><td><code>/wireframe</code></td></tr>
+            <tr><td>Viết user story</td><td><code>/user-story</code></td></tr>
+            <tr><td>Viết FRD</td><td><code>/frd</code></td></tr>
+            <tr><td>Viết test case</td><td><code>/test-cases</code></td></tr>
+            <tr><td>Xem tất cả tài liệu trên một trang</td><td><code>/preview</code></td></tr>
+            <tr><td>Xuất PDF gửi stakeholder</td><td><code>/export</code></td></tr>
+          </tbody>
+        </table></div>
+        <p>7 skill còn lại dùng để vẽ sơ đồ: use case, BPMN, ERD, activity, sequence, state và user flow.</p>
+        <p>Các rule chính:</p>
+        <ul class="rules">
+          <li><b>BA quyết định</b><span>AI đưa bản nháp, bạn đồng ý hoặc sửa.</span></li>
+          <li><b>Hỏi trước khi ghi</b><span>Bạn duyệt rồi AI mới lưu vào file.</span></li>
+          <li><b>Không bịa</b><span>Thiếu thông tin thì AI ghi lại thành câu hỏi.</span></li>
+          <li><b>Song ngữ</b><span>Mỗi tài liệu có bản tiếng Việt và tiếng Anh.</span></li>
+        </ul>
+
+        <h2 id="demo">Dự án demo</h2>
+        <p>Personal Finance Assistant là app giúp người dùng ghi thu chi hằng ngày, có AI gợi ý danh mục, báo cáo và chatbot. Đây là dự án về tài liệu, không có code của app.</p>
+        <p>Mình làm chi tiết nhất phần ghi thu chi (Expense Tracking):</p>
+        <dl class="nums"><div><dt>User story</dt><dd>17</dd></div><div><dt>Tiêu chí chấp nhận</dt><dd>86</dd></div><div><dt>Test case</dt><dd>149</dd></div></dl>
+        <figure class="shot"><a href="demo/expense-tracking-preview.html" target="_blank" rel="noopener"><img src="assets/pfa-preview.webp" alt="Trang tài liệu Expense Tracking: mục lục bên trái, nội dung bên phải" loading="lazy" width="1360" height="850"></a><figcaption>Bấm vào ảnh để đọc tài liệu demo.</figcaption></figure>
+        <figure class="screens"><div><img src="assets/pfa-screen-list.webp" alt="Wireframe danh sách giao dịch" loading="lazy" width="560" height="1212"><img src="assets/pfa-screen-edit.webp" alt="Wireframe sửa giao dịch" loading="lazy" width="560" height="1212"><img src="assets/pfa-screen-category.webp" alt="Wireframe chọn danh mục, có một đề xuất từ AI" loading="lazy" width="560" height="1212"></div><figcaption>Vài màn hình wireframe trong demo.</figcaption></figure>
+
+        <h2 id="cach-dung">Cách tải về và dùng</h2>
+        <p>Bạn cần cài VS Code có Claude Code, Node.js và Git.</p>
+        <ol class="agsteps">
+          <li><span>Mở <a href="https://github.com/nguyenthailananh/ba-ai-workspace-starter" target="_blank" rel="noopener">repo starter</a>, bấm <strong>Use this template</strong> để tạo repo của bạn rồi clone về máy. Muốn tải nhanh thì chọn <strong>Code</strong>, <strong>Download ZIP</strong>.</span></li>
+          <li><span>Mở thư mục đó bằng VS Code.</span></li>
+          <li><span>Điền tên sản phẩm và các tính năng vào file <code>CLAUDE.md</code>.</span></li>
+          <li><span>Điền người dùng, ràng buộc và đối thủ vào <code>docs/_product/project-profile.md</code>. Bạn có thể nhờ AI viết nháp.</span></li>
+          <li><span>Gõ <code>/feature-discovery</code> kèm tên tính năng đầu tiên, rồi làm tiếp theo bảng ở trên.</span></li>
+          <li><span>Muốn đổi mẫu tài liệu hay cách làm của một skill thì sửa file trong thư mục <code>.claude/skills/</code>.</span></li>
+        </ol>
+
+        <h2 id="luu-y">Lưu ý trước khi dùng</h2>
+        <ul class="rules">
+          <li><b>Dữ liệu công ty</b><span>Nội dung bạn nhập sẽ được gửi cho dịch vụ AI. Hãy hỏi quy định của công ty trước khi dùng tài liệu nội bộ.</span></li>
+          <li><b>Demo là bản nháp</b><span>Một số phần chưa làm xong, bạn xem để tham khảo cách làm.</span></li>
+          <li><b>Giấy phép</b><span>Bạn được dùng và chỉnh sửa miễn phí nếu ghi tên tác giả và không dùng cho mục đích thương mại (CC BY-NC 4.0).</span></li>
+        </ul>
+
+        <div class="post-cta">
+          <p>Bạn dùng thử mà gặp chỗ khó thì nhắn mình nhé.</p>
+          <a class="vbtn" href="index.html#contact">Nhắn tin cho mình</a>
+        </div>
+
+        <section class="post-en" lang="en" aria-label="English version">
+          <p class="en-k">English summary</p>
+          <h3>A few AI skills I use for BA work</h3>
+          <p><a href="https://github.com/nguyenthailananh/ba-ai-workspace-starter" target="_blank" rel="noopener">ba-ai-workspace-starter</a> collects the 17 skills and working rules I use for BA work with Claude Code, from feature discovery to test cases. Take them as a reference and adapt them to the way you work. To try them, fill in your project details and start with <code>/feature-discovery</code>.</p>
+          <p><a href="https://github.com/nguyenthailananh/Personal-Finance-Assistant" target="_blank" rel="noopener">Personal-Finance-Assistant</a> is a demo project I made with those skills: the BA documents for a personal finance app. You can <a href="demo/expense-tracking-preview.en.html" target="_blank" rel="noopener">read the demo documents in English</a> here.</p>
+          <p>Both are free for non-commercial use with credit (CC BY-NC 4.0).</p>
+        </section>
+      </div>
+    </div>
+  </article>
+</main>
+<div class="meadow"><div class="flowers" data-flowers="both" aria-hidden="true"></div></div>
+<footer><div class="wrap"><span>@nguyenthailananh</span><span>Ho Chi Minh City, Vietnam</span></div></footer>
+<script>
+(function(){var n=document.querySelector('nav'),b=document.getElementById('menu-btn');if(!n||!b)return;
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu')});
+n.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false')})});})();
+</script>
+<script src="assets/sunflower.js" defer></script>
+</body>
+</html>
