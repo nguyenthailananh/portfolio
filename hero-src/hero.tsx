@@ -85,11 +85,11 @@ const viet: EliasProps = {
   bookCard: { href: '#projects', open: 'Mở', close: 'Đóng và xem dự án tiếp theo:', read: 'Xem dự án', folio: '1' },
   books: en.books!.map((book, i) => ({ ...book, ...books[i] })),
   letter: {
-    eyebrow: 'Đôi lời từ Annie', greeting: 'Xin chào,', stamp: 'Sẵn sàng', postmark: 'Go-live', seal: 'A', sealing: 'Go-live', counter: 'Thư',
+    eyebrow: 'Đôi lời từ Annie', greeting: 'Chào bạn,', stamp: 'Sẵn sàng', postmark: 'Go-live', seal: 'A', sealing: 'Go-live', counter: 'Thư',
     messages: [
-      'Mình hiểu doanh nghiệp cần gì và đội kỹ thuật làm được đến đâu.',
-      'Mình từng viết code bốn năm, nên yêu cầu mình viết rõ ràng và sát thực tế.',
-      'Mình theo dự án từ lúc tìm hiểu đến UAT, go-live và bàn giao.'
+      'Cảm ơn bạn đã ghé thăm. Mình là cầu nối giúp doanh nghiệp và dev hiểu ý nhau.',
+      'Từng làm dev bốn năm, mình hiểu cảm giác đọc yêu cầu mà phải… đoán. Giờ làm BA, mình không để ai phải đoán nữa.',
+      'Dự án nào cũng có lúc rối. Cứ kể mình nghe, mình cùng bạn gỡ từng chút một.'
     ]
   },
   motion: { cursor: { readLabel: 'Mở' } }
