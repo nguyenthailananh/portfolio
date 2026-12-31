@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='translate(32 32)'%3E%3Cg fill='%23F9BC15'%3E%3Cellipse rx='9' ry='15' cy='-14'/%3E%3Cellipse rx='9' ry='15' cy='-14' transform='rotate(72)'/%3E%3Cellipse rx='9' ry='15' cy='-14' transform='rotate(144)'/%3E%3Cellipse rx='9' ry='15' cy='-14' transform='rotate(216)'/%3E%3Cellipse rx='9' ry='15' cy='-14' transform='rotate(288)'/%3E%3C/g%3E%3Cg fill='%23C98A00' opacity='.35'%3E%3Cellipse rx='3' ry='9' cy='-14'/%3E%3Cellipse rx='3' ry='9' cy='-14' transform='rotate(72)'/%3E%3Cellipse rx='3' ry='9' cy='-14' transform='rotate(144)'/%3E%3Cellipse rx='3' ry='9' cy='-14' transform='rotate(216)'/%3E%3Cellipse rx='3' ry='9' cy='-14' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='9' fill='%233B2314' stroke='%236B431F' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="AI for BAs: LLMs, AI agents, RAG, MCP, tokens and context explained simply, with examples close to Business Analyst work. An article by Annie Nguyen.">
+<title>AI for BAs: LLM, Agent, RAG, MCP, Token, Context | Annie Nguyen</title>
+<link rel="alternate" hreflang="en" href="https://nguyenthailananh.github.io/portfolio/ai-for-ba-kien-thuc-nen.en.html">
+<link rel="alternate" hreflang="x-default" href="https://nguyenthailananh.github.io/portfolio/ai-for-ba-kien-thuc-nen.en.html">
+<link rel="alternate" hreflang="vi" href="https://nguyenthailananh.github.io/portfolio/ai-for-ba-kien-thuc-nen.html">
+<link rel="canonical" href="https://nguyenthailananh.github.io/portfolio/ai-for-ba-kien-thuc-nen.en.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI for BAs: LLM, Agent, RAG, MCP, Token, Context | Annie Nguyen">
+<meta property="og:description" content="AI for BAs: LLMs, AI agents, RAG, MCP, tokens and context explained simply, with examples close to Business Analyst work. An article by Annie Nguyen.">
+<meta property="og:url" content="https://nguyenthailananh.github.io/portfolio/ai-for-ba-kien-thuc-nen.en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://nguyenthailananh.github.io/portfolio/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/post.css">
+<link rel="stylesheet" href="assets/nav.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<nav><div class="wrap">
+  <a class="logo" href="index.html">annie<span>.</span>ba</a>
+  <div class="links" id="nav-links"><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#certificates">Certifications</a><a href="insights.html" aria-current="page"><span class="shiny">Insights</span></a></div>
+  <a class="lang" href="ai-for-ba-kien-thuc-nen.html" hreflang="vi" title="Switch to Vietnamese" aria-label="Switch to Vietnamese"><span><img src="assets/flag-en.svg" alt="" width="27" height="18"><img src="assets/flag-vi.svg" alt="" width="27" height="18"></span></a><a class="hire" href="index.html#contact">Contact</a><button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+</div></nav>
+<main id="main" tabindex="-1">
+<article class="post">
+    <header class="post-hero"><div class="flowers" data-flowers="pair" aria-hidden="true"></div>
+      <div class="wrap">
+        <a class="back" href="insights.html#articles">← Back to Insights</a>
+        <div class="post-meta-top"><span class="itag ai">AI for BA</span><span>Annie Nguyen</span><span aria-hidden="true">·</span><span>8 min read</span></div>
+        <h1>AI for BAs: <span>a quick guide to LLMs, agents, RAG, MCP, tokens and context</span></h1>
+        <p class="lede">These days, RAG, MCP, AI agents and context windows come up wherever you go. While learning about AI, I wrote down the most fundamental concepts in a way a BA can easily follow, with examples close to our everyday work.</p>
+        <p class="srcnote">This article is based on what I learned in the AI4BA course.</p>
+      </div>
+    </header>
+
+    <div class="wrap post-wrap">
+      <div class="post-body">
+
+        <nav class="toc" aria-label="Contents"><div>
+          <b>In this article</b>
+          <ol>
+            <li><a href="#tien-hoa">How AI has evolved</a></li>
+            <li><a href="#vong-chat">When you chat with AI</a></li>
+            <li><a href="#model-agent">AI models and AI agents</a></li>
+            <li><a href="#chatbot-agent">Chatbot, assistant or agent?</a></li>
+            <li><a href="#chon-model">Which model to choose?</a></li>
+            <li><a href="#rag">RAG</a></li>
+            <li><a href="#mcp">MCP</a></li>
+            <li><a href="#token">Tokens</a></li>
+            <li><a href="#context">Context and the context window</a></li>
+            <li><a href="#tom-tat">Quick summary</a></li>
+          </ol>
+        </div></nav>
+
+        <h2 id="tien-hoa">How AI has evolved</h2>
+        <p>Since 2022, AI has moved through five stages:</p>
+        <ol class="stages">
+          <li><b>Generative AI</b><span>AI creates content: text, images and more.</span></li>
+          <li><b>Prompt Engineering</b><span>Asking AI in the right way.</span></li>
+          <li><b>Context Engineering</b><span>Preparing enough information for AI.</span></li>
+          <li><b>Agentic AI</b><span>AI works on its own, step by step.</span></li>
+          <li><b>Harness Engineering</b><span>The whole organization operates together with AI.</span></li>
+        </ol>
+        <p>Where does the <span class="k">LLM</span> (Large Language Model) sit within AI?</p>
+        <ul class="tree">
+          <li><b>AI</b> (Artificial Intelligence)
+            <ul><li><b>Machine Learning</b>
+              <ul><li><b>Deep Learning</b>
+                <ul>
+                  <li>Computer Vision: recognizing images</li>
+                  <li>Speech Recognition: recognizing speech</li>
+                  <li><span class="k">LLM</span>: ChatGPT, Claude, Gemini…</li>
+                </ul>
+              </li></ul>
+            </li></ul>
+          </li>
+        </ul>
+
+        <h2 id="vong-chat">What happens when you chat with AI?</h2>
+        <p class="remember">Every chat is one loop of <span class="k">INPUT → PROCESSING → OUTPUT</span>.</p>
+        <div class="flow3">
+          <div class="st"><b>1. Input (context)</b><p>Your prompt, attached files, search results, chat history, system prompt.</p></div>
+          <span class="ar" aria-hidden="true">→</span>
+          <div class="st mid"><b>2. Processing</b><p>The AI model (LLM) reasons. This step consumes tokens.</p></div>
+          <span class="ar" aria-hidden="true">→</span>
+          <div class="st"><b>3. Output</b><p>The application shows you the result.</p></div>
+        </div>
+        <div class="example"><b class="lbl">Example</b><p>Lovable (which turns a chat into a web interface) runs on exactly this loop. The difference is that its input is "stuffed" with a great deal more before it is sent to the model.</p></div>
+
+        <h2 id="model-agent">AI models and AI agents: the brain and the hands</h2>
+        <p class="remember"><span class="k">An AI model is "the brain"</span>: it takes input, thinks and returns output. <span class="k">An AI agent is "a brain with hands and feet"</span>: it plans, uses tools and works through many steps until the job is done.</p>
+        <div class="tbl"><table>
+          <thead><tr><th>Body</th><th>In AI</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><th>Brain</th><td>Model (GPT, Claude, Gemini…)</td><td>Thinks, understands context, makes decisions</td></tr>
+            <tr><th>Nervous system</th><td>Agent logic</td><td>Breaks work into steps, coordinates their order, handles errors</td></tr>
+            <tr><th>Hands and feet</th><td>Tools</td><td>Browse the web, send email, read files, call APIs, run code, query databases</td></tr>
+          </tbody>
+        </table></div>
+        <p>For example, ChatGPT is an AI agent in chatbot form, while GPT-5.6 is the model running inside it.</p>
+        <div class="example"><b class="lbl">A real AI agent</b><p>A blog-writing agent that publishes a post at 8:00 every morning:</p></div>
+        <ol class="agsteps">
+          <li>Opens a Google Sheet to read the brief (the topic of the post).</li>
+          <li>Sends the brief and a system prompt to Gemini 3.1 Flash to write a structured post.</li>
+          <li>Sends the post to another model (GPT-5) for review and receives a more polished version.</li>
+          <li>Sends the finished post to Flux Pro 1 to create an illustration.</li>
+          <li>Combines the text and image, then schedules and publishes the post.</li>
+          <li>Reports the result back to the Google Sheet.</li>
+        </ol>
+        <p>That entire flow is one AI agent. AI can also take the results and decide for itself what to do next and which model to call.</p>
+
+        <h2 id="chatbot-agent">Chatbot, assistant or agent?</h2>
+        <div class="tbl"><table>
+          <thead><tr><th></th><th>Traditional chatbot</th><th>AI chatbot</th><th>AI assistant</th><th class="hl">AI agent</th></tr></thead>
+          <tbody>
+            <tr><th>Runs on</th><td>A fixed script</td><td>LLM</td><td>LLM + tools</td><td class="hl">LLM + tools + a loop</td></tr>
+            <tr><th>Off-script questions</th><td class="no">"I don't understand"</td><td>Can answer</td><td>Can answer</td><td class="hl">Can answer</td></tr>
+            <tr><th>Reads files, searches the web</th><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td><td class="hl yes">Yes</td></tr>
+            <tr><th>What you give it</th><td>A question</td><td>A question</td><td>A question</td><td class="hl"><strong>A goal</strong></td></tr>
+            <tr><th>Works through many steps</th><td class="no">No</td><td class="no">No</td><td class="no">No, waits for your next question</td><td class="hl yes">Yes, loops until done</td></tr>
+            <tr><th>Example</th><td>Old-style call center menus</td><td>The first ChatGPT (2022)</td><td>ChatGPT for Q&amp;A</td><td class="hl">Blog-writing agent, Cursor</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="chon-model">Which model to choose?</h2>
+        <p class="remember">Models are like students in a class: <span class="k">each one excels at a different subject</span>. Choose according to the task at hand.</p>
+        <div class="tbl"><table>
+          <thead><tr><th>Criterion</th><th>Comparison</th></tr></thead>
+          <tbody>
+            <tr><th>Speed</th><td>Claude Code is faster; GPT-5.6 Sol thinks more thoroughly, so it takes longer</td></tr>
+            <tr><th>Accuracy</th><td>More powerful models are usually more accurate (according to benchmarks)</td></tr>
+            <tr><th>Context window</th><td>How much it can remember within one conversation</td></tr>
+            <tr><th>Specialty</th><td>Writing, images, coding</td></tr>
+          </tbody>
+        </table></div>
+        <div class="tip"><b>A small tip</b><p><a href="https://trackingai.org" target="_blank" rel="noopener">trackingai.org</a> measures the "IQ" of different models, which can help you decide which one to use. You can also use several models at once and divide the work by strength: code goes to Claude, images go to ChatGPT.</p></div>
+
+        <h2 id="rag">RAG: an open-book exam for AI</h2>
+        <p class="remember"><span class="k">RAG = find the right documents → have AI read them → AI answers based on them.</span></p>
+        <p><strong>RAG (Retrieval-Augmented Generation)</strong> is a technique. A plain LLM is like a student in a closed-book exam: it answers only from what it "memorized" during training, and when it does not know, it may simply guess (this is called <span class="k">hallucination</span>). An LLM with RAG is sitting an open-book exam: it turns to the right page, reads it and only then answers.</p>
+        <figure class="shot"><div class="crop" style="aspect-ratio:836/469"><img src="assets/ai-ba-rag-overview.jpg" alt="RAG diagram: User, Retriever, Data Source, LLM, Response" loading="lazy" width="1290" height="643" style="width:154.31%;margin:-9.93% 0 0 -26.56%"></div><figcaption>The Retriever looks things up, the Data Source is the bookshelf and the LLM gives the answer. The model does not remember by itself: it reads the passage that was just found, then answers.</figcaption></figure>
+        <div class="tbl"><table>
+          <thead><tr><th>3 steps</th><th>What happens</th></tr></thead>
+          <tbody>
+            <tr><th>1. Retrieve</th><td>Find the relevant passages in the document library (BRDs, SOPs, policies…)</td></tr>
+            <tr><th>2. Augment</th><td>Add those passages and the question to the prompt</td></tr>
+            <tr><th>3. Generate</th><td>The LLM writes an answer based on those documents</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Feeding data into RAG</strong> has two phases. The preparation phase is done once and updated when new documents arrive: collect the data → split it into <em>chunks</em> → create <em>embeddings</em> → store them in a vector DB. The question-and-answer phase: question → find the chunks closest in meaning in the vector DB → add them to the context → the model answers.</p>
+        <figure class="shot narrow"><img src="assets/ai-ba-rag-pipeline.jpg" alt="Basic RAG Pipeline: Data Indexing and Data Retrieval &amp; Generation" loading="lazy" width="660" height="586"><figcaption>The two phases of a basic RAG pipeline.</figcaption></figure>
+        <div class="tbl"><table>
+          <thead><tr><th>RAG vs. fine-tuning</th><th class="hl">RAG</th><th>Fine-tuning</th></tr></thead>
+          <tbody>
+            <tr><th>Picture it as</th><td class="hl">Giving an employee a handbook to look things up</td><td>Training an employee until the right response is a reflex</td></tr>
+            <tr><th>How it works</th><td class="hl">Finds documents, then answers</td><td>Retrains the model on new data</td></tr>
+            <tr><th>Updating the data</th><td class="hl">Easy, just add a file</td><td>Difficult, the model must be retrained</td></tr>
+            <tr><th>Cost</th><td class="hl">Low</td><td>Very high</td></tr>
+            <tr><th>When to use it</th><td class="hl">Knowledge that changes often</td><td>When you want to change how the model speaks and thinks</td></tr>
+            <tr><th>Example</th><td class="hl">Company document chatbots, wikis, BA documentation</td><td>Models specialized in medicine or law</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="mcp">MCP: the "USB-C port" for AI</h2>
+        <p class="remember"><span class="k">MCP = one common standard for plugging AI into Jira, ERP, email…</span> so it can read data and do real work in those systems.</p>
+        <p><strong>MCP (Model Context Protocol)</strong> is an open connection standard announced by Anthropic in late 2024. Before MCP, every system needed a separate integration for each AI, much like the days when every phone had its own charger. With MCP, any system that has an "MCP server" can be used by any AI that supports MCP.</p>
+        <div class="tbl"><table>
+          <thead><tr><th>Component</th><th>Role</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><th>MCP Host</th><td>The AI application the user interacts with</td><td>Claude Desktop, an IDE, an internal chatbot</td></tr>
+            <tr><th>MCP Client</th><td>The part that communicates with the server</td><td>Sits inside the AI application</td></tr>
+            <tr><th>MCP Server</th><td>An "adapter" that opens access to a system</td><td>Jira MCP, SharePoint MCP</td></tr>
+          </tbody>
+        </table></div>
+        <p>Each MCP server offers three things: <strong>Tools</strong> (actions: create a ticket, send an email), <strong>Resources</strong> (data: a BRD file, a PO table) and <strong>Prompts</strong> (ready-made prompt templates).</p>
+        <div class="example"><b class="lbl">An example from supply chain</b>
+          <p>The request: <em>"Check which POs from vendor ABC are overdue, then create Jira tickets for the team to follow up."</em></p>
+          <p><strong>Without MCP:</strong> AI can only give instructions: "go to the ERP and filter the overdue POs, then go to Jira and create tickets…". You still have to do everything yourself.</p>
+          <p><strong>With MCP:</strong> AI calls the ERP and gets 3 POs that are more than 5 days late → calls Jira to create 3 tickets with the PO number, days overdue and assignee → reports back. AI goes from "all talk" to "getting things done".</p>
+        </div>
+        <p><strong>Several uses of MCP are very close to BA work.</strong> The aim is to reduce integration effort and standardize on one common protocol:</p>
+        <div class="tbl"><table>
+          <thead><tr><th>MCP</th><th>What it can do</th></tr></thead>
+          <tbody>
+            <tr><th>Figma</th><td>Developers need code that matches the design → fetch the screen specifications → pixel-perfect UI code</td></tr>
+            <tr><th>Google Calendar + Mail</th><td>Read email, schedule appointments and add them to the calendar</td></tr>
+            <tr><th>Notion</th><td>Read and write documents</td></tr>
+            <tr><th>Supabase</th><td>Read the database, create and edit tables and RLS policies</td></tr>
+            <tr><th>Jira / Confluence</th><td>Create tickets, update documentation</td></tr>
+          </tbody>
+        </table></div>
+        <p>Both RAG and MCP give AI more information (they provide context), but they obtain it differently:</p>
+        <div class="tbl"><table>
+          <thead><tr><th></th><th>RAG</th><th class="hl">MCP</th></tr></thead>
+          <tbody>
+            <tr><th>What it is</th><td>A technique</td><td class="hl">A connection standard</td></tr>
+            <tr><th>What it does</th><td>Searches a document library (usually your own or your company's)</td><td class="hl">Connects to external tools and services</td></tr>
+            <tr><th>Data</th><td>Already available and indexed in advance</td><td class="hl">Real-time, fetched when needed</td></tr>
+            <tr><th>Mainly</th><td>Reads</td><td class="hl">Reads + acts</td></tr>
+            <tr><th>Example</th><td>Asking about internal documents, looking up the late-delivery penalty policy</td><td class="hl">Sending email, creating tasks, querying a DB</td></tr>
+          </tbody>
+        </table></div>
+        <blockquote class="pull"><p>MCP turns AI from "smart but locked in" into "smart and able to connect to everything", through a single standard instead of thousands of separate integrations.</p></blockquote>
+        <div class="warn"><b class="lbl">A note for BAs</b><p>When a project integrates AI, the BA needs to define clearly: which tools AI may call, which data it may read, which steps need approval, and what AI must never do on its own (approving payments, for example).</p></div>
+
+        <h2 id="token">Tokens: the unit AI reads and bills by</h2>
+        <p class="remember"><span class="k">A token is a "piece of text" AI uses to understand writing</span>, and also the unit for measuring limits and cost.</p>
+        <p>AI does not read words as people do. It cuts text into tokens and processes each piece. A token is not a word, nor is it a character: a punctuation mark, a space or half of a long word can each be a token.</p>
+        <figure class="shot"><div class="crop" style="aspect-ratio:1073/469"><img src="assets/ai-ba-token-example.jpg" alt="A paragraph split into tokens, one color per token" loading="lazy" width="1312" height="638" style="width:122.27%;margin:-7.92% 0 0 -12.40%"></div><figcaption>A passage of 444 characters split into 95 tokens, one color per token.</figcaption></figure>
+        <div class="tbl"><table>
+          <thead><tr><th>Role of tokens</th><th>Explanation</th></tr></thead>
+          <tbody>
+            <tr><th>Unit of processing</th><td>How AI "understands" language; the most important role</td></tr>
+            <tr><th>Measure of limits</th><td>Each model's context window is measured in tokens (200K, for example)</td></tr>
+            <tr><th>Basis for pricing</th><td>Prices are based on the number of input and output tokens</td></tr>
+          </tbody>
+        </table></div>
+        <div class="example"><b class="lbl">Example: GPT-5.6 Sol</b><p>According to OpenAI Developers when I checked: a context window of 1,050,000 tokens, a maximum output of 128,000 tokens, and a price of $4 per 1 million input tokens and $20 per 1 million output tokens.</p></div>
+        <figure class="shot"><img src="assets/ai-ba-gpt56-sol.jpg" alt="The GPT-5.6 Sol model page on OpenAI Developers" loading="lazy" width="1381" height="676"><figcaption>GPT-5.6 Sol specifications on OpenAI Developers.</figcaption></figure>
+        <div class="tip"><b>A small tip</b><p>Visit <a href="https://openrouter.ai/models" target="_blank" rel="noopener">openrouter.ai</a> to view and compare token prices and context windows for a wide range of models in one table.</p></div>
+        <figure class="shot"><img src="assets/ai-ba-openrouter.jpg" alt="Table comparing model token prices on openrouter.ai" loading="lazy" width="1399" height="870"><figcaption>Token prices and context windows on openrouter.ai.</figcaption></figure>
+
+        <h2 id="context">Context and the context window</h2>
+        <p class="remember"><span class="k">Context is everything the AI model receives</span>, not just the sentence you type. <span class="k">The context window is the size of AI's "desk"</span>, measured in tokens.</p>
+        <p>Context includes: the conversation history, the current request, additional data (from RAG, MCP or web search), constraints (the system prompt), the desired format and requirements from the system.</p>
+        <div class="example"><b class="lbl">Example</b><p>"Write an email asking for leave" → not enough context. "Friendly tone, 2 days off sick, addressed to my manager Minh" → enough context to get the result you want. In a longer chat, you can ask "where is it?" and AI still understands thanks to your earlier message: that is conversational context.</p></div>
+        <p>Picture AI working at a desk:</p>
+        <div class="desk">
+          <div><b>A small desk</b><ul><li>Holds only a few documents</li><li>AI cannot see what is off the desk</li><li>Answers lack context</li></ul></div>
+          <div class="big"><b>A large desk</b><ul><li>Holds many documents at once</li><li>AI sees the full picture</li><li>Answers are smarter and more relevant</li></ul></div>
+        </div>
+        <p>The context window is <strong>short-term memory</strong>, like the notebook you jot things down in during a conversation. If you talk from morning until afternoon, something said in the morning may already be forgotten by the time you bring it up again.</p>
+        <div class="warn"><b class="lbl">Long chats are easily forgotten</b><p>The context window has a limit (200K tokens with Claude, 1M with some GPT models). Beyond it, the context may be cut, or you may even be blocked from continuing; some AI agents trim or summarize it automatically. In a long chat, restate or summarize the key points.</p></div>
+        <div class="tbl"><table>
+          <thead><tr><th>Context vs. prompt</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><th>Prompt</th><td>What you type into the chat box of an AI chatbot or AI agent</td></tr>
+            <tr><th>Context</th><td>Everything the AI model receives: your prompt + system prompt + chat history + attached documents + search results…</td></tr>
+          </tbody>
+        </table></div>
+        <p>The <strong>system prompt</strong> lives at the AI agent layer: it takes your prompt, "cooks" it, adds its own constraints and only then sends it to the model. With v0.dev, for example, you only ask for an interface, but the model actually receives a whole set of extra requirements: it must produce code, follow a given folder structure, use Tailwind, Next.js and so on. To see the system prompts of well-known AI tools, look for the <em>system-prompts-and-models-of-ai-tools</em> repo on GitHub.</p>
+
+        <h2 id="tom-tat">Quick summary</h2>
+        <div class="tbl"><table>
+          <thead><tr><th>Term</th><th>One line to remember</th></tr></thead>
+          <tbody>
+            <tr><th>AI Model</th><td>The brain: takes input, returns output</td></tr>
+            <tr><th>AI Agent</th><td>A brain with hands and feet: works through many steps until done</td></tr>
+            <tr><th>RAG</th><td>Find documents → AI reads them → answers based on them</td></tr>
+            <tr><th>Fine-tuning</th><td>Retraining a model until the right response is a reflex</td></tr>
+            <tr><th>MCP</th><td>The USB-C port that lets AI connect to and act on systems</td></tr>
+            <tr><th>Token</th><td>A piece of text AI processes; the unit for limits and pricing</td></tr>
+            <tr><th>Context</th><td>Everything AI receives</td></tr>
+            <tr><th>Context window</th><td>The size of AI's "desk", measured in tokens</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="closing">
+          <p class="closing-k">A closing note</p>
+          <p class="closing-q">Learning AI is like learning to swim: there is no need to dive straight into the sea. Start in the shallows, with a few basic concepts.</p>
+          <p class="closing-s">— Annie, still learning AI every day</p>
+        </div>
+
+        <div class="post-cta">
+          <p>Are you exploring AI for BA work? Send me a message and let's exchange ideas.</p>
+          <a class="vbtn" href="index.html#contact">Send me a message</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+<div class="meadow"><div class="flowers" data-flowers="left" aria-hidden="true"></div></div>
+<footer><div class="wrap"><span>@nguyenthailananh</span><span>Ho Chi Minh City, Vietnam</span></div></footer>
+<script src="assets/nav.js" defer></script>
+<script src="assets/sunflower.js" defer></script>
+</body>
+</html>

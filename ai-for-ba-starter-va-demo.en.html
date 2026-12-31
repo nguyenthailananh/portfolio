@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='translate(32 32)'%3E%3Cg fill='%23F9BC15'%3E%3Cellipse rx='9' ry='15' cy='-14'/%3E%3Cellipse rx='9' ry='15' cy='-14' transform='rotate(72)'/%3E%3Cellipse rx='9' ry='15' cy='-14' transform='rotate(144)'/%3E%3Cellipse rx='9' ry='15' cy='-14' transform='rotate(216)'/%3E%3Cellipse rx='9' ry='15' cy='-14' transform='rotate(288)'/%3E%3C/g%3E%3Cg fill='%23C98A00' opacity='.35'%3E%3Cellipse rx='3' ry='9' cy='-14'/%3E%3Cellipse rx='3' ry='9' cy='-14' transform='rotate(72)'/%3E%3Cellipse rx='3' ry='9' cy='-14' transform='rotate(144)'/%3E%3Cellipse rx='3' ry='9' cy='-14' transform='rotate(216)'/%3E%3Cellipse rx='3' ry='9' cy='-14' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='9' fill='%233B2314' stroke='%236B431F' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A set of 17 skills and working rules for BA work with Claude Code, free to download, with a demo project made using these very skills.">
+<title>A few AI skills I use for BA work | Annie Nguyen</title>
+<link rel="alternate" hreflang="en" href="https://nguyenthailananh.github.io/portfolio/ai-for-ba-starter-va-demo.en.html">
+<link rel="alternate" hreflang="x-default" href="https://nguyenthailananh.github.io/portfolio/ai-for-ba-starter-va-demo.en.html">
+<link rel="alternate" hreflang="vi" href="https://nguyenthailananh.github.io/portfolio/ai-for-ba-starter-va-demo.html">
+<link rel="canonical" href="https://nguyenthailananh.github.io/portfolio/ai-for-ba-starter-va-demo.en.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A few AI skills I use for BA work | Annie Nguyen">
+<meta property="og:description" content="A set of 17 skills and working rules for BA work with Claude Code, free to download, with a demo project made using these very skills.">
+<meta property="og:url" content="https://nguyenthailananh.github.io/portfolio/ai-for-ba-starter-va-demo.en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://nguyenthailananh.github.io/portfolio/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/post.css">
+<style>
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.88em;font-weight:400;color:var(--ink);white-space:nowrap}
+.repos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.repo{display:flex;flex-direction:column;align-items:flex-start;padding:24px;border-radius:var(--r-card);background:var(--band);font-size:15px;line-height:24px}
+.repo b{font-size:14px;color:var(--accent)}.repo h3{margin-top:4px;font-size:18px;overflow-wrap:anywhere}.repo p{margin-block:8px 20px;color:var(--ink)}
+.repo .vbtn{margin-top:auto;height:44px}.repo .vbtn + a{margin-top:12px}.repo:not(.d) .vbtn{margin-bottom:36px}
+.rules{border-top:1px solid var(--line);font-size:16px;line-height:24px}
+.rules li{display:grid;grid-template-columns:200px 1fr;gap:4px 24px;padding-block:12px;border-bottom:1px solid var(--line)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);margin:28px 0 0;border-block:1px solid var(--line)}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding-block:20px}.nums dt{font-size:15px;line-height:20px}.nums dd{margin:0;font-size:44px;line-height:48px;font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
+.screens > div{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:700px){.tbl table{min-width:0}.repos{grid-template-columns:1fr}.repo:not(.d) .vbtn{margin-bottom:0}.rules li{grid-template-columns:1fr}.screens > div{gap:8px}.nums dd{font-size:36px}.nums dt{font-size:14px}}
+</style>
+<link rel="stylesheet" href="assets/nav.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<nav><div class="wrap">
+  <a class="logo" href="index.html">annie<span>.</span>ba</a>
+  <div class="links" id="nav-links"><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#certificates">Certifications</a><a href="insights.html" aria-current="page"><span class="shiny">Insights</span></a></div>
+  <a class="lang" href="ai-for-ba-starter-va-demo.html" hreflang="vi" title="Switch to Vietnamese" aria-label="Switch to Vietnamese"><span><img src="assets/flag-en.svg" alt="" width="27" height="18"><img src="assets/flag-vi.svg" alt="" width="27" height="18"></span></a><a class="hire" href="index.html#contact">Contact</a><button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+</div></nav>
+<main id="main" tabindex="-1">
+<article class="post">
+    <header class="post-hero"><div class="flowers" data-flowers="pair" aria-hidden="true"></div>
+      <div class="wrap">
+        <a class="back" href="insights.html#articles">← Back to Insights</a>
+        <div class="post-meta-top"><span class="itag ai">AI for BA</span><span>Annie Nguyen</span><span aria-hidden="true">·</span><span>3 min read</span></div>
+        <h1>A few AI skills I use <span>for BA work</span></h1>
+        <p class="lede">After some time exploring Claude Code, I built a number of skills for BA work. I have gathered the ones I use most in a repo, along with a demo project made with those same skills. Please take them as a reference and adapt them to your own work.</p>
+      </div>
+    </header>
+
+    <div class="wrap post-wrap">
+      <div class="post-body">
+        <nav class="toc" aria-label="Contents"><div>
+          <b>In this article</b>
+          <ol>
+            <li><a href="#hai-repo">Two repos</a></li>
+            <li><a href="#lam-duoc-gi">What can the skills do?</a></li>
+            <li><a href="#demo">The demo project</a></li>
+            <li><a href="#cach-dung">How to download and use them</a></li>
+            <li><a href="#luu-y">Before you start</a></li>
+          </ol>
+        </div></nav>
+
+        <h2 id="hai-repo">Two repos</h2>
+        <div class="repos">
+          <div class="repo"><b>To download</b><h3>ba-ai-workspace-starter</h3><p>The skills and rules I use most for BA work. Download them and adjust them to the way you work.</p><a class="vbtn" href="https://github.com/nguyenthailananh/ba-ai-workspace-starter" target="_blank" rel="noopener">Open the repo</a></div>
+          <div class="repo d"><b>Demo project</b><h3>Personal-Finance-Assistant</h3><p>BA documents for an expense management app, made with this very set of skills.</p><a class="vbtn" href="demo/expense-tracking-preview.en.html" target="_blank" rel="noopener">View the demo documents</a> <a href="https://github.com/nguyenthailananh/Personal-Finance-Assistant" target="_blank" rel="noopener">Open the demo repo</a></div>
+        </div>
+
+        <h2 id="lam-duoc-gi">What can the skills do?</h2>
+        <p>There are 17 skills, following the order of a BA's work. Each step builds on the result of the one before.</p>
+        <div class="tbl"><table>
+          <thead><tr><th>You need to</th><th>Command</th></tr></thead>
+          <tbody>
+            <tr><td>Clarify an idea for a feature</td><td><code>/feature-discovery</code></td></tr>
+            <tr><td>Agree on the product scope</td><td><code>/product-scope</code></td></tr>
+            <tr><td>List the features</td><td><code>/feature-list</code></td></tr>
+            <tr><td>Write the SRS</td><td><code>/srs</code></td></tr>
+            <tr><td>Draw wireframes</td><td><code>/wireframe</code></td></tr>
+            <tr><td>Write user stories</td><td><code>/user-story</code></td></tr>
+            <tr><td>Write the FRD</td><td><code>/frd</code></td></tr>
+            <tr><td>Write test cases</td><td><code>/test-cases</code></td></tr>
+            <tr><td>View all documents on one page</td><td><code>/preview</code></td></tr>
+            <tr><td>Export a PDF for stakeholders</td><td><code>/export</code></td></tr>
+          </tbody>
+        </table></div>
+        <p>The other 7 skills draw diagrams: use case, BPMN, ERD, activity, sequence, state and user flow.</p>
+        <p>The main rules:</p>
+        <ul class="rules">
+          <li><b>The BA decides</b><span>AI proposes a draft; you approve or revise it.</span></li>
+          <li><b>Ask before writing</b><span>AI saves to a file only after you approve.</span></li>
+          <li><b>No making things up</b><span>When information is missing, AI records it as a question.</span></li>
+          <li><b>Bilingual</b><span>Every document has a Vietnamese and an English version.</span></li>
+        </ul>
+
+        <h2 id="demo">The demo project</h2>
+        <p>Personal Finance Assistant is an app that helps people record their daily income and expenses, with AI category suggestions, reports and a chatbot. This is a documentation project; it does not include the app's code.</p>
+        <p>The part I worked out in most detail is Expense Tracking:</p>
+        <dl class="nums"><div><dt>User stories</dt><dd>17</dd></div><div><dt>Acceptance criteria</dt><dd>86</dd></div><div><dt>Test cases</dt><dd>149</dd></div></dl>
+        <figure class="shot"><a href="demo/expense-tracking-preview.en.html" target="_blank" rel="noopener"><img src="assets/pfa-preview.en.jpg" alt="The Expense Tracking document page: contents on the left, text on the right" loading="lazy" width="1360" height="850"></a><figcaption>Click the image to read the demo documents.</figcaption></figure>
+        <figure class="screens"><div><img src="assets/pfa-screen-list.webp" alt="Wireframe of the transaction list" loading="lazy" width="560" height="1212"><img src="assets/pfa-screen-edit.webp" alt="Wireframe for editing a transaction" loading="lazy" width="560" height="1212"><img src="assets/pfa-screen-category.webp" alt="Wireframe for choosing a category, with one suggestion from AI" loading="lazy" width="560" height="1212"></div><figcaption>A few wireframe screens from the demo, shown in Vietnamese.</figcaption></figure>
+
+        <h2 id="cach-dung">How to download and use them</h2>
+        <p>You will need VS Code with Claude Code, Node.js and Git installed.</p>
+        <ol class="agsteps">
+          <li><span>Open the <a href="https://github.com/nguyenthailananh/ba-ai-workspace-starter" target="_blank" rel="noopener">starter repo</a>, click <strong>Use this template</strong> to create your own repo, then clone it to your computer. For a quick download, choose <strong>Code</strong>, then <strong>Download ZIP</strong>.</span></li>
+          <li><span>Open that folder in VS Code.</span></li>
+          <li><span>Enter your product name and features in <code>CLAUDE.md</code>.</span></li>
+          <li><span>Enter your users, constraints and competitors in <code>docs/_product/project-profile.md</code>. You can ask AI to write a first draft.</span></li>
+          <li><span>Type <code>/feature-discovery</code> with the name of your first feature, then continue in the order of the table above.</span></li>
+          <li><span>To change a document template or the way a skill works, edit the files in the <code>.claude/skills/</code> folder.</span></li>
+        </ol>
+
+        <h2 id="luu-y">Before you start</h2>
+        <ul class="rules">
+          <li><b>Company data</b><span>What you enter is sent to an AI service. Please check your company's policy before using internal documents.</span></li>
+          <li><b>The demo is a draft</b><span>Some parts are unfinished; please treat it as an illustration of the approach.</span></li>
+          <li><b>License</b><span>You may use and modify everything free of charge, provided you credit the author and do not use it commercially (CC BY-NC 4.0).</span></li>
+        </ul>
+
+        <div class="post-cta">
+          <p>If you try them and run into difficulty, just send me a message.</p>
+          <a class="vbtn" href="index.html#contact">Send me a message</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+<div class="meadow"><div class="flowers" data-flowers="both" aria-hidden="true"></div></div>
+<footer><div class="wrap"><span>@nguyenthailananh</span><span>Ho Chi Minh City, Vietnam</span></div></footer>
+<script src="assets/nav.js" defer></script>
+<script src="assets/sunflower.js" defer></script>
+</body>
+</html>

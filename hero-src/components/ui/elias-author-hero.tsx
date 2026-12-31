@@ -14,7 +14,7 @@
  */
 
 import { createContext, Fragment, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
-import type { PointerEvent as ReactPointerEvent, SVGProps } from 'react'
+import type { PointerEvent as ReactPointerEvent, ReactNode, SVGProps } from 'react'
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionStyle, Transition } from 'motion/react'
 import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
@@ -127,6 +127,8 @@ export interface EliasProps {
   navLinks?: { left: EliasNavItem[]; right: EliasNavItem[] }
   /** The navbar's call-to-action button. Default: not shown */
   navCta?: { label: string; href: string }
+  /** Anything to show beside the call-to-action button, such as a language switch. Default: nothing */
+  navExtra?: ReactNode
   /** The status note at the navbar's left edge (label and detail). Default: empty */
   navStatus?: { label: string; detail: string }
   /** The two giant name lines: the first in the accent colour, the second in ink. Default: empty */
@@ -138,7 +140,7 @@ export interface EliasProps {
   /** Books shown one at a time in the book card; omit to hide the card. Default: none */
   books?: EliasBook[]
   /** Link and labels shared by the book card. Default: empty */
-  bookCard?: { href: string; open: string; close: string; folio: string }
+  bookCard?: { href: string; open: string; close: string; read?: string; folio: string }
   /** The self-writing letter to tomorrow; omit to hide it */
   letter?: EliasLetter
   /** Social links at the bottom. Default: none */
@@ -191,12 +193,13 @@ interface EliasContextValue {
   BRAND: { name: string; href: string }
   NAV_LINKS: { left: EliasNavItem[]; right: EliasNavItem[] }
   NAV_CTA: { label: string; href: string } | undefined
+  NAV_EXTRA: ReactNode
   NAV_STATUS: { label: string; detail: string }
   NAME: { first: string; last: string }
   INTRO: { roles: string[]; headline: string[]; description: string }
   IMAGES: { portrait: { src: string; alt: string; width: number; height: number } | undefined }
   BOOKS: EliasBook[]
-  BOOK_CARD: { href: string; open: string; close: string; folio: string }
+  BOOK_CARD: { href: string; open: string; close: string; read?: string; folio: string }
   LETTER: EliasLetter
   SOCIAL_LINKS: EliasSocialLink[]
   MOTION: EliasMotion
@@ -846,7 +849,7 @@ const NavLink = ({ label, href, active = false, step }: NavLinkProps) => {
 
 const HeroNavbar = () => {
   // Hooks
-  const { BRAND, MOTION, NAV_CTA, NAV_LINKS, NAV_STATUS } = useElias()
+  const { BRAND, MOTION, NAV_CTA, NAV_EXTRA, NAV_LINKS, NAV_STATUS } = useElias()
   const reduceMotion = useReduce()
   const started = useIntroStarted()
 
@@ -902,6 +905,7 @@ const HeroNavbar = () => {
           animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
           transition={reveal(reduceMotion, MOTION.delays.nav + 0.15 + right.length * 0.08, 0.8)}
         >
+          {NAV_EXTRA}
           {NAV_CTA && <InkButton label={NAV_CTA.label} href={NAV_CTA.href} icon='up-right' />}
         </m.div>
       </nav>
@@ -1053,7 +1057,7 @@ const tomorrowLabel = () => {
 
   date.setDate(date.getDate() + 1)
 
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  return date.toLocaleDateString(document.documentElement.lang === 'vi' ? 'vi-VN' : 'en-US', { month: 'short', day: 'numeric' })
 }
 
 const pad = (value: number) => String(value).padStart(2, '0')
@@ -1557,7 +1561,7 @@ const FeaturedBook = () => {
         </m.span>
         <m.a
           href={BOOK_CARD.href}
-          aria-label={`Read about ${book.title}`}
+          aria-label={`${BOOK_CARD.read ?? 'Read about'} ${book.title}`}
           className='ea-book-arrow relative shrink-0 rounded-full after:absolute after:-inset-2'
           initial={{ transform: 'scale(0) rotate(-90deg)' }}
           animate={started ? { transform: 'scale(1) rotate(0deg)' } : undefined}
@@ -2343,8 +2347,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   display: flex;
   flex-wrap: wrap;
   gap: 0.75em;
-  font-size: 11px;
-  letter-spacing: 0.2em;
+  font-size: 12px;
+  letter-spacing: 0.16em;
   margin-bottom: 14px;
 }
 
@@ -2909,8 +2913,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   /* Spacing grows down the stack: label to heading, then heading to rule and rule to description */
   .ea-intro-roles {
     gap: 0.4em 0.55em;
-    font-size: max(10px, 11 * var(--ea-u));
-    letter-spacing: 0.15em;
+    font-size: max(12px, 11 * var(--ea-u));
+    letter-spacing: 0.1em;
     margin-bottom: calc(18 * var(--ea-u));
   }
 
@@ -2960,7 +2964,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 
   .ea-book-topics {
-    font-size: max(11px, 12.5 * var(--ea-u));
+    font-size: max(12px, 12.5 * var(--ea-u));
   }
 
   .ea-socials {
@@ -3272,6 +3276,7 @@ const Elias = ({
   brand = { name: '', href: '#' },
   navLinks = { left: [], right: [] },
   navCta,
+  navExtra,
   navStatus = { label: '', detail: '' },
   name = { first: '', last: '' },
   intro = { roles: [], headline: [], description: '' },
@@ -3289,6 +3294,7 @@ const Elias = ({
     BRAND: brand,
     NAV_LINKS: navLinks,
     NAV_CTA: navCta,
+    NAV_EXTRA: navExtra,
     NAV_STATUS: navStatus,
     NAME: name,
     INTRO: intro,

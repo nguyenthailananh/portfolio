@@ -7,212 +7,39 @@
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Câu chuyện chuyển từ .NET developer sang Business Analyst của Annie Nguyen: chọn đường vòng, bắt đầu lại với lương fresher và đi xa hơn.">
-<title>Từ Developer sang BA</title>
+<title>Từ Developer sang BA | Annie Nguyen</title>
+<link rel="alternate" hreflang="en" href="https://nguyenthailananh.github.io/portfolio/from-developer-to-ba.en.html">
+<link rel="alternate" hreflang="x-default" href="https://nguyenthailananh.github.io/portfolio/from-developer-to-ba.en.html">
+<link rel="alternate" hreflang="vi" href="https://nguyenthailananh.github.io/portfolio/from-developer-to-ba.html">
+<link rel="canonical" href="https://nguyenthailananh.github.io/portfolio/from-developer-to-ba.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Từ Developer sang BA | Annie Nguyen">
+<meta property="og:description" content="Câu chuyện chuyển từ .NET developer sang Business Analyst của Annie Nguyen: chọn đường vòng, bắt đầu lại với lương fresher và đi xa hơn.">
+<meta property="og:url" content="https://nguyenthailananh.github.io/portfolio/from-developer-to-ba.html">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://nguyenthailananh.github.io/portfolio/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
-<style>
-/* Shared with index.html: same ramp, accent, type and spacing */
-:root{
-  --bg:#FCFBF7; --surface:#FFFFFF; --raised:#F5F1E4;
-  --ink:#2B1D12; --text:#574A3E; --muted:#6F6256; --line:rgba(43,29,18,.12);
-  --band:#E2EFCE; --accent:#3A7519; --on-accent:#FFFFFF; --fill:#F9BC15; --on-fill:#2B1D12; --tint:#FFF1C2; --tint-line:#EBC145;
-  --deep:#1F3D12; --deep-field:#152C0B; --on-deep:#FBF4E4; --on-deep-muted:#C9D6BB; --deep-line:rgba(251,244,228,.18);
-  --bad:#DC2626;
-  --font:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
-  --r-panel:16px; --r-card:12px; --r-ctl:8px; --r-tag:6px;
-  --ease:cubic-bezier(.22,1,.36,1);
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#15120E; --surface:#1D1914; --raised:#29231C;
-  --ink:#F3EDE2; --text:#BBB0A2; --muted:#9A8E80; --line:rgba(243,237,226,.12);
-  --band:#1C2614; --accent:#9CCB5C; --on-accent:#1A2408; --fill:#FBC530; --tint:#35290E; --tint-line:#8A6B1C;
-  --deep:#22401A; --deep-field:#152C0B; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#15120E; --surface:#1D1914; --raised:#29231C;
-  --ink:#F3EDE2; --text:#BBB0A2; --muted:#9A8E80; --line:rgba(243,237,226,.12);
-  --band:#1C2614; --accent:#9CCB5C; --on-accent:#1A2408; --fill:#FBC530; --tint:#35290E; --tint-line:#8A6B1C;
-  --deep:#22401A; --deep-field:#152C0B; color-scheme:dark}
-
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--font);-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{margin:0;color:var(--ink);font-weight:500;line-height:1.25;text-wrap:balance}
-p{margin:0}
-ul,ol{margin:0;padding:0;list-style:none}
-img{max-width:100%}
-a{color:var(--accent)}
-b,strong{font-weight:500;color:var(--ink)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-tag)}
-.wrap{max-width:1160px;margin:0 auto;padding-inline:24px}
-svg.lucide{width:18px;height:18px;flex:none;stroke-width:1.5}
-
-/* the leaf marks what is current, and nothing else */
-.leaf{width:18px;height:18px;color:var(--accent)}
-
-/* nav */
-body > nav{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line)}
-body > nav .wrap{position:relative;display:flex;align-items:center;gap:32px;height:64px}
-.logo{font-size:18px;font-weight:600;color:var(--ink);text-decoration:none}
-.logo span{color:var(--accent)}
-.links{display:flex;gap:24px;margin-left:auto}
-.links a{padding-block:8px;color:var(--text);text-decoration:none;font-size:14px;transition:color .15s var(--ease)}
-.links a:hover,.links a[aria-current]{color:var(--ink)}
-.hire{display:inline-flex;align-items:center;height:36px;padding-inline:16px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--surface);color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;transition:background-color .15s var(--ease)}
-.hire:hover{background:var(--raised)}
-.menu-btn{display:none;width:44px;height:44px;margin-right:-12px;padding:0;border:0;background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.menu-btn span{display:block;width:18px;height:2px;border-radius:1px;background:var(--ink);transition:transform .18s var(--ease),opacity .18s var(--ease)}
-nav.open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-nav.open .menu-btn span:nth-child(2){opacity:0}
-nav.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:24px}
-@media (max-width:860px){
-  .menu-btn{display:flex}
-  .hire{margin-left:auto}
-  body > nav .wrap{gap:12px}
-  .links{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;margin:0;padding:8px 24px 16px;border-block:1px solid var(--line);background:var(--bg)}
-  nav.open .links{display:flex}
-  .links a{padding-block:12px;font-size:16px}
-}
-
-/* article: one reading column, contents beside it on wide screens. Vietnamese needs open line heights. */
-.back{display:inline-block;padding-block:8px;font-size:14px;color:var(--text);text-decoration:none}
-.back:hover{color:var(--ink)}
-.post-hero{padding-block:48px 48px}
-.solo .wrap{max-width:768px}
-.post-meta-top{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:24px;font-size:14px;color:var(--muted)}
-.itag{color:var(--accent)}
-.post h1{max-width:52rem;margin-top:12px;font-size:clamp(32px,4vw,48px);line-height:1.25;letter-spacing:-.015em}
-.post h1 span{display:block}
-.lede{max-width:45rem;margin-top:20px;font-size:19px;line-height:32px}
-.srcnote{margin-top:16px;font-size:14px;color:var(--muted)}
-.post-body{position:relative;max-width:720px;padding-bottom:96px;font-size:17px;line-height:30px}
-.post-body > * + *{margin-top:20px}
-.post-body h2{margin-top:64px;font-size:28px;line-height:38px;letter-spacing:-.005em;scroll-margin-top:88px}
-.post-body > h2:first-child,.post-body > .toc + h2{margin-top:0}
-.post-body em{font-style:normal;color:var(--ink)}
-.k{color:var(--ink);font-weight:500}
-.post-body a{text-underline-offset:4px}
-
-/* contents */
-.toc{padding:24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);font-size:15px;line-height:24px}
-.toc ol{margin-top:8px}
-.toc a{display:block;padding-block:6px;color:var(--text);text-decoration:none}
-.toc a:hover{color:var(--accent)}
-.post-body > .toc + h2{margin-top:56px}
-@media (min-width:1160px){
-  .toc{position:absolute;top:0;bottom:96px;left:calc(100% + 80px);width:272px;padding:0;border:0;background:none;font-size:14px;line-height:20px}
-  .toc > div{position:sticky;top:96px;padding-left:24px;border-left:1px solid var(--line)}
-  .post-body > .toc + h2{margin-top:0}
-}
-
-/* one callout; the warning alone carries an outline */
-.remember,.example,.tip,.warn{padding:20px 24px;border:1px solid transparent;border-radius:var(--r-card);background:var(--raised);font-size:16px;line-height:28px}
-.remember{background:var(--tint);color:var(--ink)}
-.remember::before{content:"Nhớ nhanh"}
-.remember::before,.lbl,.tip > b{display:block;margin-bottom:4px;font-size:14px;line-height:20px;font-weight:500;color:var(--accent)}
-.warn{border-color:var(--tint-line);background:var(--surface)}
-.example p + p{margin-top:12px}
-
-.stages,.agsteps,.domains-list{border-top:1px solid var(--line);font-size:16px;line-height:24px;font-variant-numeric:tabular-nums}
-.stages,.agsteps{counter-reset:s}
-.stages li,.agsteps li,.domains-list li{display:grid;gap:0 16px;padding-block:12px;border-bottom:1px solid var(--line)}
-.stages li{grid-template-columns:24px 216px 1fr}
-.agsteps li{grid-template-columns:24px 1fr}
-.stages li::before,.agsteps li::before{counter-increment:s;content:counter(s);color:var(--muted)}
-.domains-list li{grid-template-columns:120px 1fr auto;align-items:center}
-.domains-list span,.domains-list em{color:var(--muted)!important;font-size:15px}
-.domains-list b{display:flex;align-items:center;gap:8px}
-
-.tree{padding:20px 24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);font-size:16px;line-height:32px}
-.tree ul{margin-left:4px;padding-left:24px;border-left:1px solid var(--tint-line)}
-.tree ul > li{position:relative}
-.tree ul > li::before{content:"";position:absolute;left:-24px;top:16px;width:16px;height:1px;background:var(--tint-line)}
-
-/* same notation as the process map on the home page */
-.flow3{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:8px;align-items:stretch;font-size:15px;line-height:24px}
-.st{padding:16px;border:1px solid var(--tint-line);border-radius:var(--r-ctl);background:var(--tint)}
-.st p{margin-top:4px}
-.ar{align-self:center;text-align:center;color:var(--accent)}
-.desk{display:grid;grid-template-columns:1fr 2fr;gap:16px;font-size:15px;line-height:24px}
-.desk > div{padding:20px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface)}
-.desk .big{border-color:var(--tint-line);background:var(--tint)}
-.desk li{position:relative;margin-top:8px;padding-left:16px}
-.desk li::before{content:"";position:absolute;left:0;top:12px;width:6px;height:1px;background:var(--muted)}
-
-.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface)}
-table{width:100%;border-collapse:collapse;font-size:15px;line-height:24px}
-th,td{padding:12px 16px;text-align:left;vertical-align:top}
-tr + tr > *,tbody tr > *{border-top:1px solid var(--line)}
-th{color:var(--ink);font-weight:500}
-thead th{font-size:14px;background:var(--raised)}
-thead th.hl{color:var(--accent)}
-td.hl{background:var(--tint);color:var(--ink)}
-td.no{color:var(--muted)}
-td.yes{color:var(--accent)}
-
-figure{margin:0}
-.post-body figure{margin-block:32px}
-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-card)}
-.narrow{max-width:528px}
-figcaption{margin-top:12px;font-size:14px;line-height:22px;color:var(--muted)}
-.pull{margin:40px 0!important;padding:0}
-.pull p{font-size:24px;line-height:38px;color:var(--ink);text-wrap:pretty}
-
-.closing{margin-top:64px!important;padding:40px;border-radius:var(--r-panel);background:var(--deep);color:var(--on-deep-muted)}
-.closing-k,.closing-s{font-size:15px;line-height:24px}
-.closing-q{margin-block:12px 16px;font-size:22px;line-height:36px;color:var(--on-deep);text-wrap:pretty}
-.post-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:32px!important}
-.post-body .vbtn{display:inline-flex;align-items:center;height:48px;padding-inline:20px;border-radius:var(--r-ctl);background:var(--fill);color:var(--on-fill);font-size:15px;font-weight:500;text-decoration:none;transition:background-color .15s var(--ease)}
-.post-body .vbtn:hover{background:color-mix(in srgb,var(--fill) 88%,var(--ink))}
-
-.post-en{margin-top:80px!important;padding-top:48px;border-top:1px solid var(--line);font-size:16px;line-height:28px}
-.en-k{font-size:14px;color:var(--accent)}
-.post-en h3{margin-top:8px;font-size:26px;line-height:34px}
-.post-en h4{margin-top:32px;font-size:18px}
-.post-en p + p,.post-en h3 + p{margin-top:16px}
-.post-en h4 + p{margin-top:8px}
-.post-en .en-close{margin-top:32px;color:var(--ink)}
-.en-close span{color:var(--muted)}
-
-@media (max-width:700px){
-  .post-hero{padding-block:32px 40px}
-  .lede{font-size:17px;line-height:29px}
-  .post-body{padding-bottom:64px;font-size:16px;line-height:28px}
-  .post-body h2{margin-top:48px;font-size:24px;line-height:34px}
-  .stages li{grid-template-columns:24px 1fr}
-  .stages li span{grid-column:2}
-  .domains-list li{grid-template-columns:1fr auto}
-  .domains-list span{grid-column:1/-1}
-  .flow3,.desk{grid-template-columns:1fr}
-  .ar{transform:rotate(90deg)}
-  .tbl table{min-width:480px}
-  .tbl table:has(th:nth-child(5)){min-width:720px}
-  .remember,.example,.tip,.warn,.toc{padding:16px 20px}
-  .closing{padding:28px 24px}
-  .pull p,.closing-q{font-size:20px;line-height:33px}
-}
-@media (max-width:700px){.wrap{padding-inline:20px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.post-hero{margin-bottom:48px;background:var(--band)}.post-hero .post-meta-top,.post-hero .srcnote{color:var(--text)}
-.flowers{--f-petal:#F9BC15;--f-petal2:#E39A00;--f-stem:#3A7519;--f-leaf:#4C8A26;--f-leaf2:#3A7519;position:absolute;pointer-events:none}.flowers svg{display:block;overflow:visible}
-.meadow{position:relative;height:260px;overflow:hidden;overflow:clip}.meadow .flowers{inset:0 max(24px,calc((100% - 1160px)/2 + 24px)) 0}.post-hero{position:relative;overflow:hidden;overflow:clip}.post-hero .flowers{right:max(8px,calc((100% - 1160px)/2 - 40px));bottom:0;width:250px;height:340px}@media (max-width:1240px){.post-hero .flowers{display:none}}
-</style>
+<link rel="stylesheet" href="assets/post.css">
+<link rel="stylesheet" href="assets/nav.css">
 </head>
 <body>
+<a class="skip" href="#main">Đến nội dung chính</a>
 <nav><div class="wrap">
-  <a class="logo" href="index.html">annie<span>.</span>ba</a>
-  <div class="links" id="nav-links"><a href="index.html#about">About</a><a href="index.html#process">Process</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="index.html#certificates">Certificates</a><a href="index.html#projects">Projects</a><a href="insights.html" aria-current="page">Insights</a></div>
-  <a class="hire" href="index.html#contact">Contact</a><button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+  <a class="logo" href="index.vi.html">annie<span>.</span>ba</a>
+  <div class="links" id="nav-links"><a href="index.vi.html#about">Giới thiệu</a><a href="index.vi.html#experience">Kinh nghiệm</a><a href="index.vi.html#projects">Dự án</a><a href="index.vi.html#skills">Kỹ năng</a><a href="index.vi.html#certificates">Chứng chỉ</a><a href="insights.vi.html" aria-current="page"><span class="shiny">Góc chia sẻ</span></a></div>
+  <a class="lang" href="from-developer-to-ba.en.html" hreflang="en" title="Chuyển sang tiếng Anh" aria-label="Chuyển sang tiếng Anh"><span><img src="assets/flag-vi.svg" alt="" width="27" height="18"><img src="assets/flag-en.svg" alt="" width="27" height="18"></span></a><a class="hire" href="index.vi.html#contact">Liên hệ</a><button class="menu-btn" id="menu-btn" aria-label="Mở menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
 </div></nav>
-<main>
+<main id="main" tabindex="-1">
   <article class="post solo">
     <header class="post-hero"><div class="flowers" data-flowers="pair" aria-hidden="true"></div>
       <div class="wrap">
-        <a class="back" href="insights.html#articles">← Back to Insights</a>
-        <div class="post-meta-top"><span class="itag">Career</span><span>Annie Nguyen</span><span aria-hidden="true">·</span><span>6 phút đọc</span></div>
+        <a class="back" href="insights.vi.html#articles">← Về Góc chia sẻ</a>
+        <div class="post-meta-top"><span class="itag">Sự nghiệp</span><span>Annie Nguyen</span><span aria-hidden="true">·</span><span>6 phút đọc</span></div>
         <h1>Từ Developer sang BA: <span>chọn đường vòng, ai ngờ lại là đường đẹp</span></h1>
         <p class="lede">Bốn năm gõ C#, rồi một ngày mình quyết định chuyển sang làm BA, chấp nhận bắt đầu lại với lương fresher. Nghe thì hơi liều. Còn liều đúng hay liều sai thì… đọc tiếp nhé.</p>
       </div>
@@ -221,40 +48,40 @@ figcaption{margin-top:12px;font-size:14px;line-height:22px;color:var(--muted)}
     <div class="wrap post-wrap">
       <div class="post-body">
 
-        <h2>Khi trái tim muốn đi, còn ví tiền bảo ở lại</h2>
-        <p>Mình tốt nghiệp Bachelor of Science (Hons) Computing năm 2016 và làm .NET developer được bốn năm. Bốn năm không dài cũng không ngắn, nhưng cũng đủ để mình quen "tay" rồi.</p>
+        <h2 id="bat-dau">Khi trái tim muốn đi, còn ví tiền bảo ở lại</h2>
+        <p>Mình tốt nghiệp Cử nhân Khoa học (Danh dự) ngành Computing năm 2016 và làm .NET developer được bốn năm. Bốn năm không dài cũng không ngắn, nhưng cũng đủ để mình quen "tay" rồi.</p>
         <p>Rồi ý định chuyển sang làm Business Analyst xuất hiện, kéo theo cả một danh sách lo lắng trong đầu: <em>"Bao nhiêu năm code, bỏ là phí lắm đó."</em> <em>"Sang BA là làm lại từ đầu, lương fresher đó nha."</em> Nghe quen không? Đó chính là suy nghĩ ban đầu của mình.</p>
         <blockquote class="pull"><p>Cuối cùng, mình chọn đi đường dài hơn. Vòng một chút, nhưng là đường dẫn đến đúng nơi mình muốn.</p></blockquote>
 
-        <h2>Ngày làm dev, tối làm học trò</h2>
+        <h2 id="hoc-song-song">Ngày làm dev, tối làm học trò</h2>
         <p>Mình không nhảy việc ngay. Mình đăng ký khóa <strong>Fundamental Business Analysis</strong> của BAC để học từ nền tảng. Khóa học có đồ án thực hành, nên được "nhập vai" BA thật sự, chứ không chỉ ngồi nghe lý thuyết rồi gật gù.</p>
         <p>Thế là một ngày của mình chia đôi: ban ngày viết code, buổi tối học cách viết ra yêu cầu để… người khác viết code.</p>
         <div class="tip"><b>Mẹo nhỏ từ người đi trước</b><p>Đừng vội nghỉ việc, cứ học song song. Và làm đồ án thực hành cho tử tế, vì lúc chưa có tí kinh nghiệm BA nào, đó chính là dòng "kinh nghiệm" đầu tiên trong CV của bạn.</p></div>
 
-        <h2>Đi tìm một công ty "dám" nhận mình</h2>
+        <h2 id="tim-viec">Đi tìm một công ty "dám" nhận mình</h2>
         <p>CV BA của mình hồi đó khá… gọn: đúng một dự án, là đồ án tốt nghiệp của khóa học. Mình tìm rất lâu mới có một công ty chịu gật đầu với một BA chưa có ngày kinh nghiệm nào.</p>
         <p>Thứ giúp mình được nhận là kinh nghiệm làm dev và khả năng giao tiếp. Còn cái giá là mức lương fresher, trong khi lương dev của mình lúc đó cao hơn. Lùi một bước, nhưng là lùi để lấy đà.</p>
 
-        <h2>Ba năm "nhập môn" cùng HRM</h2>
+        <h2 id="hrm">Ba năm "nhập môn" cùng HRM</h2>
         <p>Công ty đầu tiên của mình là <strong>iDealogic Vietnam</strong>, với domain HRM. Mình ở đó ba năm, vừa làm vừa học, tích lũy từng chút một. Cũng trong thời gian này, mình "bỏ túi" thêm chứng chỉ <strong>Professional Scrum Master I</strong>.</p>
         <p>Mình rất biết ơn những người bạn, những anh chị ở iDealogic đã chỉ dạy mình rất nhiều trong những ngày đầu làm BA. Không có mọi người, chặng "nhập môn" này chắc chắn đã dài hơn nhiều.</p>
         <figure class="photo"><img src="assets/idealogic-team.jpg" alt="Annie cùng đồng nghiệp ở iDealogic Vietnam" loading="lazy" width="1164" height="945"><figcaption>Một kỷ niệm cùng đồng nghiệp ở iDealogic.</figcaption></figure>
 
-        <h2>Đi nếm thử domain mới</h2>
+        <h2 id="domain-moi">Đi nếm thử domain mới</h2>
         <p>Khi đã vững chân, mình bắt đầu tò mò: ngoài HRM, các domain khác "vị" ra sao? Thế là mình rời công ty cũ để thử sức ở những công ty và domain mới. Và khi đã có kinh nghiệm thật, xin việc dễ thở hơn hẳn, không còn cảnh CV chỉ có mỗi đồ án nữa.</p>
         <ul class="domains-list">
-          <li><span>2020 – 2023</span><b>iDealogic Vietnam</b><em>HRM</em></li>
-          <li><span>2023 – 2024</span><b>Home Credit Vietnam</b><em>Finance</em></li>
-          <li><span>2024 – 2025</span><b>MoMo</b><em>Finance</em></li>
-          <li><span>2025 – nay</span><b>Otto International <svg class="lucide lucide-leaf leaf" aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /> <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /> </svg></b><em>Supply chain</em></li>
+          <li><span>2020 – 2023</span><b>iDealogic Vietnam</b><em>Nhân sự</em></li>
+          <li><span>2023 – 2024</span><b>Home Credit Vietnam</b><em>Tài chính</em></li>
+          <li><span>2024 – 2025</span><b>MoMo</b><em>Tài chính</em></li>
+          <li><span>2025 – nay</span><b>Otto International <svg class="lucide lucide-leaf leaf" aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /> <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /> </svg></b><em>Chuỗi cung ứng</em></li>
         </ul>
-        <p>Muốn xem kỹ từng chặng thì ghé phần <a href="index.html#experience">Experience</a> trên About nhé.</p>
+        <p>Muốn xem kỹ từng chặng thì ghé phần <a href="index.vi.html#experience">Kinh nghiệm</a> ở trang chủ nhé.</p>
 
-        <h2>Chuyện học thì không có nút Stop</h2>
+        <h2 id="hoc-tiep">Chuyện học thì không có nút Stop</h2>
         <p>Mình chưa bao giờ coi khóa cơ bản là vạch đích. Vừa làm, mình vừa học tiếp khóa <strong>Advanced Business Analysis</strong> của BAC, rồi lấy luôn chứng chỉ <strong>CBAP</strong> của IIBA.</p>
         <p>Giờ AI xuất hiện ở khắp mọi nơi, chuyện học lại càng không có nút Stop. Mình vẫn đang học thêm nhiều kỹ năng khác mỗi ngày.</p>
 
-        <h2>Vậy rốt cuộc, bốn năm code có phí không?</h2>
+        <h2 id="nhin-lai">Vậy rốt cuộc, bốn năm code có phí không?</h2>
         <p>Không hề. Nhìn lại nỗi lo ngày đó, mình thấy bản thân hơi… lo xa. Bốn năm code giúp mình hiểu hệ thống được xây dựng như thế nào, nhờ vậy viết yêu cầu sát thực tế hơn. Còn khi ngồi với developer thì hai bên hiểu nhau khá nhanh, chắc vì mình từng ngồi cùng phía bàn với họ.</p>
 
         <div class="closing">
@@ -265,48 +92,15 @@ figcaption{margin-top:12px;font-size:14px;line-height:22px;color:var(--muted)}
 
         <div class="post-cta">
           <p>Cần chia sẻ gì, hãy nhắn mình nhé.</p>
-          <a class="vbtn" href="index.html#contact">Nhắn tin cho mình</a>
+          <a class="vbtn" href="index.vi.html#contact">Nhắn tin cho mình</a>
         </div>
-        <section class="post-en" lang="en" aria-label="English version">
-          <p class="en-k">English version</p>
-          <h3>From developer to BA: the longer road that turned out to be the right one</h3>
-          <p>Four years of writing C#, and then one day I decided to move into business analysis and start over on a fresher salary. It sounds a bit reckless. Whether it was the right kind of reckless… read on.</p>
-
-          <h4>When your heart wants to go, but your wallet says stay</h4>
-          <p>I graduated with a Bachelor of Science (Hons) Computing degree in 2016 and worked as a .NET developer for four years. Not a long time, not a short time, but enough to get the hang of it.</p>
-          <p>Then the idea of becoming a Business Analyst showed up, bringing a whole list of worries with it: <em>"All those years of coding, what a waste."</em> <em>"Moving to BA means starting from zero, on a fresher salary."</em> Sound familiar? Those were exactly my first thoughts. In the end, I chose the longer road: a bit of a detour, but one that leads where I wanted to go.</p>
-
-          <h4>Developer by day, student by night</h4>
-          <p>I didn't quit right away. I signed up for the <strong>Fundamental Business Analysis</strong> course at BAC to learn the basics properly. The course came with a hands-on project, so I got to actually play the role of a BA instead of just nodding along to theory. My days were split in two: writing code by day, and learning how to write requirements so… other people could write code by night.</p>
-          <p><strong>A tip from someone who's been there:</strong> don't rush to quit; learn alongside your job. And do the course project properly, because when you have zero BA experience, that project is the first "experience" line on your CV.</p>
-
-          <h4>Finding a company brave enough to hire me</h4>
-          <p>My BA CV back then was… compact: exactly one project, my course capstone. It took a long time before a company agreed to take on a BA with no experience. What got me in was my development background and my communication skills. The price was a fresher salary, while my developer pay at the time was higher. One step back, but a step back to gain momentum.</p>
-
-          <h4>Three "foundation" years in HRM</h4>
-          <p>My first BA job was at <strong>iDealogic Vietnam</strong>, in the HRM domain. I stayed three years, learning on the job and building up experience bit by bit. I also earned my <strong>Professional Scrum Master I</strong> certification during that time. I'm very grateful to the friends and seniors at iDealogic who taught me so much in my early days as a BA.</p>
-
-          <h4>Trying new domains</h4>
-          <p>Once I had my footing, I got curious about what other domains were like, so I left to try new companies and domains: <strong>Home Credit Vietnam</strong> and <strong>MoMo</strong> (finance), and now <strong>Otto International</strong> (supply chain). With real experience behind me, job hunting got a lot easier, no more CVs with just a course project. The full journey is in the <a href="index.html#experience">Experience</a> section.</p>
-
-          <h4>Learning has no Stop button</h4>
-          <p>I never treated the basic course as the finish line. While working, I went on to the <strong>Advanced Business Analysis</strong> course at BAC and then earned the <strong>CBAP</strong> certification from IIBA. With AI showing up everywhere now, learning has even less of a Stop button. I keep picking up new skills every day.</p>
-
-          <h4>So, were those four years of coding wasted?</h4>
-          <p>Not at all. Looking back, I was worrying a bit too much. Four years of coding taught me how systems are really built, so my requirements are more realistic. And when I sit down with developers, we understand each other quickly, probably because I used to sit on their side of the table.</p>
-          <p class="en-close">It's never too late to change. As long as you know what you want, who you want to become, and you act toward it, the universe will help you get there.<br><span>— Annie, a believer in the universe</span></p>
-        </section>
       </div>
     </div>
   </article>
 </main>
 <div class="meadow"><div class="flowers" data-flowers="right" aria-hidden="true"></div></div>
-<footer><div class="wrap"><span>@nguyenthailananh</span><span>Ho Chi Minh City, Vietnam</span></div></footer>
-<script>
-(function(){var n=document.querySelector('nav'),b=document.getElementById('menu-btn');if(!n||!b)return;
-b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu')});
-n.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false')})});})();
-</script>
+<footer><div class="wrap"><span>@nguyenthailananh</span><span>TP. Hồ Chí Minh, Việt Nam</span></div></footer>
+<script src="assets/nav.js" defer></script>
 <script src="assets/sunflower.js" defer></script>
 </body>
 </html>

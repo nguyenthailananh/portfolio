@@ -106,7 +106,25 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ea-app .ea-hero,:root:not([data-theme="light"]) .ea-app [data-slot]{--color-ea-page:#141A0F;--color-ea-accent:#9CCB5C;--color-ea-ink:#F1F4E8;--color-ea-muted:#AEB9A1;--color-ea-paper:#26351A}}
 :root[data-theme="dark"] .ea-app .ea-hero,:root[data-theme="dark"] .ea-app [data-slot]{--color-ea-page:#141A0F;--color-ea-accent:#9CCB5C;--color-ea-ink:#F1F4E8;--color-ea-muted:#AEB9A1;--color-ea-paper:#26351A}
 
+/* room for the flag beside the contact button; below 768px the links get a row of their own */
+.ea-app .ea-nav-cta { display: flex; align-items: center; gap: 8px; }
+@media (min-width: 1024px) and (max-width: 1279px) { .ea-app .ea-nav { --ea-nav-gap: 28px; } }
+@media (max-width: 1439px) { .ea-app .ea-nav-status { display: none; } }
+@media (max-width: 1139px) {
+  .ea-app .ea-nav-cta { gap: 0; }
+  .ea-app .ea-nav-cta .ea-cta { gap: 0; padding: 4px; }
+  .ea-app .ea-nav-cta .ea-cta-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (min-width: 640px) and (max-width: 767px) {
+  .ea-app .ea-nav { grid-template: auto auto / repeat(4, auto); justify-content: space-around; height: auto; padding-block: 14px 6px; }
+  .ea-app .ea-nav-left, .ea-app .ea-nav-right { display: contents; }
+  .ea-app .ea-nav-logo, .ea-app .ea-nav-cta { grid-area: 1 / 1 / 2 / -1; }
+}
+
 /* before the script runs the page shows the same green the opening starts from */
 #hero { min-height: 100svh; background: #1F3D12; }
 #hero:has([data-slot]) { background: none; }
 @media (prefers-reduced-motion: reduce) { #hero { background: none; } }
+
+/* fingers need 44px */
+@media (pointer: coarse) { .ea-app .ea-nav-link, .ea-app .ea-link { min-height: 44px; } }

@@ -4,10 +4,22 @@ import { Elias } from '@/components/ui/elias-author-hero'
 import type { EliasProps } from '@/components/ui/elias-author-hero'
 
 const ink = '#22301A'
-const props: EliasProps = {
+const vi = document.documentElement.lang === 'vi'
+
+// One flag that turns over to the other language. Same markup as in the page's own menu, styled in assets/nav.css
+const flag = (code: string) => <img src={`assets/flag-${code}.svg`} alt='' width={27} height={18} />
+const switchTo = vi ? 'Chuyển sang tiếng Anh' : 'Switch to Vietnamese'
+const flags = (
+  <a className='lang' href={vi ? 'index.html' : 'index.vi.html'} hrefLang={vi ? 'en' : 'vi'} title={switchTo} aria-label={switchTo}>
+    <span>{flag(vi ? 'vi' : 'en')}{flag(vi ? 'en' : 'vi')}</span>
+  </a>
+)
+
+const en: EliasProps = {
+  navExtra: flags,
   brand: { name: 'annie.ba', href: '#top' },
   navLinks: {
-    left: [{ label: 'About', href: '#about' }, { label: 'Career', href: '#experience' }],
+    left: [{ label: 'About', href: '#about' }, { label: 'Experience', href: '#experience' }],
     right: [{ label: 'Projects', href: '#projects' }, { label: 'Insights', href: 'insights.html' }]
   },
   navCta: { label: 'Contact', href: '#contact' },
@@ -45,6 +57,44 @@ const props: EliasProps = {
   socialLinks: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/nguyenthailananh/' }]
 }
 
+// Same structure as the English text above; colours, art and links are taken from there
+const books = [
+  { label: 'Dự án hiện tại', topics: ['Otto', 'Chuỗi cung ứng'], chapter: '2025 – nay',
+    text: 'Minh bạch chuỗi cung ứng, công đoạn sản xuất, chứng nhận phạm vi, cùng các luồng rà soát và phê duyệt giữa Otto International và nhà cung cấp.' },
+  { label: 'Dự án trước đây', topics: ['MoMo', 'Tài chính'],
+    text: 'Khoản vay tiêu dùng nhỏ ngay trên ứng dụng MoMo, đăng ký và phê duyệt hoàn toàn trực tuyến, kết nối với nhiều đối tác tài chính.' },
+  { label: 'Dự án trước đây', topics: ['Home Credit', 'Tài chính'],
+    text: 'Ứng dụng di động giúp nhân viên bán hàng và đại lý định danh, chấm điểm khách hàng, rồi ký kết hợp đồng qua quy trình 3 bước.' },
+  { label: 'Dự án trước đây', topics: ['iDealogic', 'Nhân sự'],
+    text: 'Hệ thống nhân sự của chính phủ Hà Lan: hồ sơ nhân viên, lương, hưu trí và thuế theo quy định Hà Lan, phiếu lương và báo cáo.' }
+]
+const viet: EliasProps = {
+  ...en,
+  navLinks: {
+    left: [{ label: 'Giới thiệu', href: '#about' }, { label: 'Kinh nghiệm', href: '#experience' }],
+    right: [{ label: 'Dự án', href: '#projects' }, { label: 'Góc chia sẻ', href: 'insights.vi.html' }]
+  },
+  navCta: { label: 'Liên hệ', href: '#contact' },
+  navStatus: { label: 'Sẵn sàng kết nối', detail: 'TP.HCM' },
+  intro: {
+    roles: ['Senior BA', 'CBAP', 'PSM I'],
+    headline: ['Từ điều trăn trở', 'đến yêu cầu', 'rõ ràng, khả thi'],
+    description: 'Mình là Nguyễn Thái Lan Anh, có 10 năm trong ngành CNTT, đi từ lập trình .NET đến phân tích nghiệp vụ chuỗi cung ứng, tài chính và nhân sự.'
+  },
+  portrait: { ...en.portrait!, alt: 'Annie Nguyen mỉm cười, tay chống cằm, tóc cài kẹp hoa hướng dương' },
+  bookCard: { href: '#projects', open: 'Mở', close: 'Đóng và xem dự án tiếp theo:', read: 'Đọc về', folio: '1' },
+  books: en.books!.map((book, i) => ({ ...book, ...books[i] })),
+  letter: {
+    eyebrow: 'Đôi lời từ Annie', greeting: 'Xin chào,', stamp: 'Sẵn sàng', postmark: 'Go-live', seal: 'A', sealing: 'Go-live', counter: 'Thư',
+    messages: [
+      'Mình hiểu cả hai phía: điều doanh nghiệp mong muốn và điều kỹ sư có thể làm được.',
+      'Mình từng lập trình bốn năm, nên yêu cầu mình viết luôn rõ ràng và sát thực tế.',
+      'Mình đồng hành cùng đội ngũ từ khâu khám phá đến UAT, go-live và chuyển giao.'
+    ]
+  },
+  motion: { cursor: { readLabel: 'Mở' } }
+}
+
 // The opening plays once per visit, and never on a link straight to a section (index.html#projects)
 const section = location.hash.length > 1 && location.hash !== '#top' ? document.getElementById(location.hash.slice(1)) : null
 let seen = false
@@ -53,7 +103,7 @@ const skip = { drawAt: 0, drawDuration: 0.01, floodAt: 0, floodDuration: 0.01, o
 
 const el = document.getElementById('hero')
 if (el) {
-  createRoot(el).render(<Elias {...props} splash={section || seen ? skip : undefined} />)
+  createRoot(el).render(<Elias {...(vi ? viet : en)} splash={section || seen ? skip : undefined} />)
   // the hero can be taller than the space kept for it, so go to the section again once it is in place
   if (section) setTimeout(() => section.scrollIntoView({ behavior: 'instant' }), 250)
 }

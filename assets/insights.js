@@ -33,7 +33,7 @@
 
   /* phone: front shows even courses, back shows odd ones */
   var faces = $('.phone .scr img'), dur = one('.phone .vdur'), at = -1, turn = 0;
-  var info = courses.map(function (c) { var b = c.querySelector('.vthumb'); return { v: b.getAttribute('data-video'), t: b.getAttribute('data-title'), src: b.querySelector('img').getAttribute('src'), d: b.querySelector('.vdur').textContent }; });
+  var info = courses.map(function (c) { var b = c.querySelector('.vthumb'); return { v: b.getAttribute('data-video'), t: b.getAttribute('data-title'), l: b.getAttribute('aria-label'), src: b.querySelector('img').getAttribute('src'), d: b.querySelector('.vdur').textContent }; });
   function face(k, i) { i = clamp(i, 0, info.length - 1); if (faces[k].getAttribute('src') !== info[i].src) faces[k].src = info[i].src; }
   function phoneGoal() {
     var mid = innerHeight / 2 + 40, i = 0;
@@ -51,7 +51,7 @@
     turn = still ? goal : turn + (goal - turn) * k; if (Math.abs(goal - turn) < 0.001) turn = goal;
     var lo = Math.floor(turn), n = Math.round(turn);
     if (lo % 2) { face(1, lo); face(0, lo + 1); } else { face(0, lo); face(1, lo + 1); }
-    if (n !== at) { at = n; phone.setAttribute('data-video', info[n].v); phone.setAttribute('data-title', info[n].t); phone.setAttribute('aria-label', 'Play video: ' + info[n].t); dur.textContent = info[n].d; }
+    if (n !== at) { at = n; phone.setAttribute('data-video', info[n].v); phone.setAttribute('data-title', info[n].t); phone.setAttribute('aria-label', info[n].l); dur.textContent = info[n].d; }
     var swing = Math.sin((turn - lo) * Math.PI);
     phone.style.transform = still ? (n % 2 ? 'rotateY(180deg)' : '') : 'rotateX(' + (4 - tilt.y * 8).toFixed(2) + 'deg) rotateY(' + (turn * 180 - 16 + tilt.x * 14).toFixed(2) + 'deg) rotateZ(' + (swing * 5 - 2).toFixed(2) + 'deg)';
     one('.phone .top').style.opacity = 1 - Math.min(1, swing * 3);
