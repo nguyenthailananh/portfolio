@@ -60,13 +60,13 @@ const en: EliasProps = {
 // Same structure as the English text above; colours, art and links are taken from there
 const books = [
   { label: 'Dự án hiện tại', topics: ['Otto', 'Chuỗi cung ứng'], chapter: '2025 – nay',
-    text: 'Minh bạch chuỗi cung ứng, công đoạn sản xuất, chứng nhận phạm vi, cùng các luồng rà soát và phê duyệt giữa Otto International và nhà cung cấp.' },
+    text: 'Cổng thông tin để Otto International và nhà cung cấp cùng theo dõi nguồn gốc, công đoạn sản xuất, Scope Certificate và phê duyệt hồ sơ.' },
   { label: 'Dự án trước đây', topics: ['MoMo', 'Tài chính'],
-    text: 'Khoản vay tiêu dùng nhỏ ngay trên ứng dụng MoMo, đăng ký và phê duyệt hoàn toàn trực tuyến, kết nối với nhiều đối tác tài chính.' },
+    text: 'Vay tiêu dùng nhanh ngay trên MoMo: đăng ký và duyệt hoàn toàn online, kết nối với nhiều đối tác tài chính.' },
   { label: 'Dự án trước đây', topics: ['Home Credit', 'Tài chính'],
-    text: 'Ứng dụng di động giúp nhân viên bán hàng và đại lý định danh, chấm điểm khách hàng, rồi ký kết hợp đồng qua quy trình 3 bước.' },
+    text: 'Ứng dụng giúp nhân viên bán hàng và đại lý xác minh, chấm điểm khách hàng và ký hợp đồng chỉ trong 3 bước.' },
   { label: 'Dự án trước đây', topics: ['iDealogic', 'Nhân sự'],
-    text: 'Hệ thống nhân sự của chính phủ Hà Lan: hồ sơ nhân viên, lương, hưu trí và thuế theo quy định Hà Lan, phiếu lương và báo cáo.' }
+    text: 'Hệ thống nhân sự của chính phủ Hà Lan: hồ sơ nhân viên, tính lương, lương hưu, thuế, phiếu lương và báo cáo.' }
 ]
 const viet: EliasProps = {
   ...en,
@@ -78,18 +78,18 @@ const viet: EliasProps = {
   navStatus: { label: 'Sẵn sàng kết nối', detail: 'TP.HCM' },
   intro: {
     roles: ['Senior BA', 'CBAP', 'PSM I'],
-    headline: ['Từ điều trăn trở', 'đến yêu cầu', 'rõ ràng, khả thi'],
-    description: 'Mình là Nguyễn Thái Lan Anh, có 10 năm trong ngành CNTT, đi từ lập trình .NET đến phân tích nghiệp vụ chuỗi cung ứng, tài chính và nhân sự.'
+    headline: ['Gỡ rối nghiệp vụ,', 'mở lối công nghệ'],
+    description: 'Mình là Nguyễn Thái Lan Anh, làm trong ngành CNTT 10 năm. Mình từng lập trình .NET, sau đó chuyển sang làm BA về chuỗi cung ứng, tài chính và nhân sự.'
   },
   portrait: { ...en.portrait!, alt: 'Annie Nguyen mỉm cười, tay chống cằm, tóc cài kẹp hoa hướng dương' },
-  bookCard: { href: '#projects', open: 'Mở', close: 'Đóng và xem dự án tiếp theo:', read: 'Đọc về', folio: '1' },
+  bookCard: { href: '#projects', open: 'Mở', close: 'Đóng và xem dự án tiếp theo:', read: 'Xem dự án', folio: '1' },
   books: en.books!.map((book, i) => ({ ...book, ...books[i] })),
   letter: {
     eyebrow: 'Đôi lời từ Annie', greeting: 'Xin chào,', stamp: 'Sẵn sàng', postmark: 'Go-live', seal: 'A', sealing: 'Go-live', counter: 'Thư',
     messages: [
-      'Mình hiểu cả hai phía: điều doanh nghiệp mong muốn và điều kỹ sư có thể làm được.',
-      'Mình từng lập trình bốn năm, nên yêu cầu mình viết luôn rõ ràng và sát thực tế.',
-      'Mình đồng hành cùng đội ngũ từ khâu khám phá đến UAT, go-live và chuyển giao.'
+      'Mình hiểu doanh nghiệp cần gì và đội kỹ thuật làm được đến đâu.',
+      'Mình từng viết code bốn năm, nên yêu cầu mình viết rõ ràng và sát thực tế.',
+      'Mình theo dự án từ lúc tìm hiểu đến UAT, go-live và bàn giao.'
     ]
   },
   motion: { cursor: { readLabel: 'Mở' } }

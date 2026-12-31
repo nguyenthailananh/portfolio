@@ -313,3 +313,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 2
 .ccard{padding-bottom:0}.ccard .cform{padding-bottom:56px}.ccard .flowers{--f-stem:#6E9C3C;--f-leaf:#7FAE48;--f-leaf2:#5F8C31;left:40px;right:calc(52.4% + 32px);bottom:0;height:196px}
 @media (max-width:700px){.xpath .flowers{margin-bottom:-65px}}
 @media (max-width:1000px){.xpath{grid-template-columns:minmax(0,1fr) 96px;gap:0 16px}.ccard{padding-bottom:0}.ccard .cform{padding-bottom:216px}.ccard .flowers{left:16px;right:16px}}
+
+@media (max-width:480px){.row{gap:8px}.row .copy{padding-inline:8px}}
+@media (max-width:374px){.row .v{font-size:14px}.row .copy{padding-inline:6px;font-size:12px}.row{gap:4px}}
